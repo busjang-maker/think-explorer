@@ -944,7 +944,7 @@ textarea.pCode{font-family:ui-monospace,"Menlo","Consolas",monospace;font-size:.
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
-var ENTRY_CODE = '2026';           /* 판매용 입장 코드 — 여기 한 곳만 바꾸면 됨 */
+var ENTRY_CODE = '5883';           /* 판매용 입장 코드 — 여기 한 곳만 바꾸면 됨 */
 var STORE_KEY  = 'eduapp_v3';
 var STORE_KEY_OLD = 'eduapp_v2';   /* v2 기록이 있으면 한 번만 이어받음 */
 
@@ -3147,7 +3147,7 @@ function viewGate(){
         '<button class="gateParent" data-act="parent-open" type="button">👨‍👩‍👧‍👦 부모님이신가요? 아이 진행 과정 보기</button>' +
       '</form>' +
       '<div class="gateFoot">' +
-        '<div><span class="demoPill">시제품 안내</span> 테스트용 입장 코드는 <b>2026</b> 이에요.</div>' +
+        '<div><span class="demoPill">시제품 안내</span> 테스트용 입장 코드는 <b>5883</b> 이에요.</div>' +
         '<div style="margin-top:8px">이름·전화번호·이메일을 받지 않습니다. 학습 기록은 이 기기 안에만 저장돼요.</div>' +
         '<div style="margin-top:8px">부모님은 <b>부모님 보기</b>에서 진행 과정을 한눈에 보고, 링크·코드로 다른 폰에 보낼 수 있어요.</div>' +
         '<div style="margin-top:8px">그림·문항·소리·음성은 모두 이 파일 안에서 직접 만들고, 바깥으로 아무것도 보내지 않아요.</div>' +
@@ -5059,7 +5059,7 @@ function doAction(act, el){
       state.unlocked = true; state.gateErr = ''; state.screen = 'tracks';
       saveStore(); sfx('correct'); render();
     } else {
-      state.gateErr = '입장 코드가 달라요. 테스트용 코드는 2026 이에요.';
+      state.gateErr = '입장 코드가 달라요. 테스트용 코드는 5883 이에요.';
       render();
     }
     return;
