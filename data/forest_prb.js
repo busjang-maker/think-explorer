@@ -281,7 +281,7 @@ window.TE_BANKS['g56-solve'] = {
   {
     id:'g56-solve-s04', axis:'solve', diff:'solid', type:'choice', kind:'일정 짜기',
     title:'오후 일정을 짜 봐', scene:'calendar',
-    sceneParams:{month:'12월',start:1,marks:[],caption:'오후 3시부터의 일정'},
+    sceneParams:{month:'12월',start:1,marks:[]},
     story:'오후에 세 가지 일이 있어요.\n• 은행: 30분, 5시 전까지\n• 도서관: 40분, 6시 전까지\n• 친구 만나기: 60분, 4시 반까지\n지금은 3시이고, 각 장소 사이 이동은 15분이에요.',
     prompt:'세 가지를 모두 할 수 있는 순서는?',
     options:[

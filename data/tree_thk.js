@@ -715,7 +715,7 @@ window.TE_BANKS['g34-think'] = {
   {
     id:'g34-think-b15', axis:'think', diff:'basic', type:'choice', kind:'비교하기',
     title:'어느 계획이 더 좋을까?', scene:'calendar',
-    sceneParams:{month:'12월',start:1,marks:[5],caption:'토요일에 할 세 가지 일'},
+    sceneParams:{month:'12월',start:1,marks:[5]},
     story:'토요일에 할 일이 세 가지 있습니다.\n빨래 돕기 30분, 독서 40분, 친구와 놀기 2시간입니다.\n계획 하나는 놀기를 먼저 하고 나머지를 저녁에 합니다.\n다른 계획은 빨래와 독서를 아침에 끝내고 놀기를 합니다.',
     prompt:'두 계획을 견줄 때 알맞은 말은?',
     options:[

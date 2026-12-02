@@ -991,7 +991,7 @@ window.TE_BANKS['g12-lit'] = {
   {
     id:'g12-lit-s17', axis:'lit', diff:'solid', type:'choice', kind:'글의 목적',
     title:'도서관 안내문은 무엇을 알려 줄까?', scene:'calendar',
-    sceneParams:{month:'12월',start:1,marks:[4,5],caption:'4일까지 반납 · 5일은 쉬어요'},
+    sceneParams:{month:'12월',start:1,marks:[4,5]},
     story:'【도서관 알림】\n12월 5일은 내부 정리를 하는 날입니다.\n이날은 책을 빌리거나 반납할 수 없습니다.\n빌린 책은 12월 4일까지 반납해 주세요.',
     prompt:'이 안내문에서 알려 주려는 것은?',
     options:[

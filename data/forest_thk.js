@@ -926,7 +926,7 @@ window.TE_BANKS['g56-think'] = {
   {
     id:'g56-think-s15', axis:'think', diff:'solid', type:'choice', kind:'거꾸로 추리',
     title:'날짜를 거꾸로 계산하면', scene:'calendar',
-    sceneParams:{month:'12월',start:1,marks:[7,10],caption:'10일에서 거꾸로 계산해요'},
+    sceneParams:{month:'12월',start:1,marks:[7,10]},
     story:'어떤 날에서 3일 뒤가 12월 10일입니다.\n그날부터 2주 뒤에 행사가 있습니다.\n나는 행사 날짜를 알아내려고 합니다.\n12월은 31일까지 있습니다.',
     prompt:'행사는 며칠일까?',
     options:[

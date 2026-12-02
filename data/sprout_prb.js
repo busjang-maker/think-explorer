@@ -613,7 +613,7 @@ window.TE_BANKS['g12-solve'] = {
   {
     id:'g12-solve-c10', axis:'solve', diff:'challenge', type:'open', kind:'계획 세우기',
     title:'나만의 주말 계획', scene:'calendar',
-    sceneParams:{month:'12월',start:1,marks:[5],caption:'토요일 하루를 계획해 봐'},
+    sceneParams:{month:'12월',start:1,marks:[5]},
     prompt:'토요일 하루를 계획해 봐. 꼭 해야 하는 일과 하고 싶은 일을 나누고, 시간을 어떻게 쓸지 써 봐.',
     story:'토요일에는 해야 하는 일이 있어요.\n• 숙제 1시간\n• 방 청소 30분\n• 가족과 저녁 식사 1시간\n하고 싶은 일은 자전거 타기, 책 읽기, 친구 만나기예요.\n하루는 24시간이지만 자는 시간 9시간을 빼면 15시간이에요.',
     guides:['오전에는 숙제와 청소를 하고, 오후에는…','자전거 타기는 2시간, 책 읽기는 1시간…'],
@@ -1140,7 +1140,7 @@ window.TE_BANKS['g12-solve'] = {
   {
     id:'g12-solve-c16', axis:'solve', diff:'challenge', type:'choice', kind:'일정 겹침',
     title:'피아노와 축구, 둘 다 갈 수 있을까?', scene:'calendar',
-    sceneParams:{month:'12월',start:1,marks:[5],caption:'토요일 오후 일정'},
+    sceneParams:{month:'12월',start:1,marks:[5]},
     story:'토요일에 피아노 교습이 4시부터 5시까지 있어요.\n축구 경기는 4시 30분부터 6시까지예요.\n두 곳은 걸어서 15분 거리예요.\n나는 둘 다 가고 싶어요.',
     prompt:'이 글에서 알 수 있는 것은?',
     options:[
@@ -1228,7 +1228,7 @@ window.TE_BANKS['g12-solve'] = {
   {
     id:'g12-solve-c20', axis:'solve', diff:'challenge', type:'open', kind:'계획 세우기',
     title:'겨울 방학 하루 계획', scene:'calendar',
-    sceneParams:{month:'12월',start:1,marks:[],caption:'겨울 방학 하루'},
+    sceneParams:{month:'12월',start:1,marks:[]},
     prompt:'겨울 방학 하루를 계획해 봐. 아침·점심·저녁에 무엇을 할지와 왜 그렇게 정했는지 써 봐.',
     story:'방학 동안 지켜야 할 것이 있어요.\n숙제는 하루 40분, 책 읽기는 30분이에요.\n눈이 오면 밖에서 놀고 싶어요.\n엄마는 저녁 7시까지는 집에 있으라고 하셨어요.',
     guides:['“아침에는 ○○을 할 거예요. 왜냐하면…”','“눈이 오면 계획을 이렇게 바꿀 거예요.”'],

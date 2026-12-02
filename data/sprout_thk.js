@@ -297,7 +297,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-s05', axis:'think', diff:'solid', type:'choice', kind:'생활 속 규칙',
     title:'사흘마다 물을 주면?', scene:'calendar',
-    sceneParams:{month:'12월',start:1,marks:[1,4,7,10],caption:'물을 준 날: 1·4·7·10일'},
+    sceneParams:{month:'12월',start:1,marks:[1,4,7,10]},
     story:'화분에 사흘마다 물을 주기로 했어요.\n12월 1일에 물을 주었어요.\n그다음에는 4일, 7일, 10일에 주었어요.',
     prompt:'다음에 물을 주는 날은?',
     options:[
@@ -890,7 +890,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-s14', axis:'think', diff:'solid', type:'choice', kind:'생활 속 규칙',
     title:'일주일마다 물을 주면?', scene:'calendar',
-    sceneParams:{month:'12월',start:1,marks:[1],caption:'오늘(1일) 물을 주었어요'},
+    sceneParams:{month:'12월',start:1,marks:[1]},
     story:'나는 화분에 일주일마다 한 번 물을 줘요.\n오늘은 12월 1일이고, 물을 주는 날이에요.\n다음에 물을 주는 날은 언제일까요?\n일주일은 7일이에요.',
     prompt:'다음에 물을 주는 날은?',
     options:[
