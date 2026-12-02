@@ -8,7 +8,7 @@
 <meta http-equiv="Expires" content="0">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FAF6EC">
-<meta name="description" content="생각탐험대 v4 - 초1·2 새싹·초3·4 나무·초5·6 숲 9개 문항 뱅크 270문항. 문해력·사고력·문제해결력 + 전용 SVG 장면 일러스트 + 문장 단위 한국어 읽어주기(속도 3단계) + 두뇌게임 3종 + 부모님 진행 대시보드 + 친구 2인 대결·9글자 도전 코드. 외부 라이브러리·이미지·오디오 0개.">
+<meta name="description" content="생각탐험대 v4 - 초1·2 새싹·초3·4 나무·초5·6 숲 9개 문항 뱅크 540문항. 문해력·사고력·문제해결력 + 전용 SVG 장면 일러스트 + 문장 단위 한국어 읽어주기(속도 3단계) + 두뇌게임 3종 + 부모님 진행 대시보드 + 친구 2인 대결·9글자 도전 코드. 외부 라이브러리·이미지·오디오 0개.">
 <title>생각탐험대 v4 · 생각 탐험</title>
 <style>
 :root{
@@ -374,6 +374,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .secHead .speakBtn{margin-left:auto;min-height:44px}
 .story{background:#FBF6EC;border:1px dashed #DCCFB6;border-radius:15px;padding:13px 14px;color:#3A4740;font-size:.93rem;margin-bottom:14px;white-space:pre-wrap}
 .passage{margin:0 0 14px}
+/* choice·open 등 지문(passage)을 가진 문항용 정적 지문 박스 */
+.passage.reading{background:#FBF6EC;border:1px dashed #DCCFB6;border-radius:15px;padding:8px 12px 6px;margin:0 0 14px;color:#3A4740;font-size:.96rem;line-height:1.72}
+.passage.reading .sent{padding:5px 2px;margin:0}
 .sent{
   display:block;width:100%;text-align:left;background:transparent;border:1.5px solid transparent;border-radius:12px;
   padding:9px 11px;margin:2px 0;font-size:.96rem;line-height:1.6;color:#2B382F;transition:background .12s ease,border-color .12s ease;
@@ -4150,6 +4153,7 @@ function viewMission(){
 
   if(it.type === 'highlight'){ h += viewPassage(it, r); }
   else if(it.passageRef){ h += passageRefBlock(it); }
+  else if(it.passage){ h += passageReadBlock(it); }
   if(it.story){
     var sl = String(it.story).split('\n');
     h += '<div class="story">';
@@ -4227,6 +4231,31 @@ function passageRefBlock(it){
     }
     h += '<div class="passageFade"></div></div>';
     h += '<button class="peekBtn" data-act="passage-toggle" data-id="' + it.id + '">📖 지문 다시보기 (전체 ' + found.passage.length + '문장)</button>';
+  }
+  h += '</div>';
+  return h;
+}
+
+/* highlight 가 아닌 문항(choice·open 등)이 passage 로 가진 지문을 그대로 보여 준다.
+   이 분기가 없어 choice 문항의 지문이 화면에서 통째로 빠지던 버그를 고쳤다. */
+function passageReadBlock(it){
+  var open = passageOpenFor(it, it.passage.length);
+  var h = '<div class="passageWrap">';
+  h += '<div class="secHead"><span class="slabel">📖 지문</span><span class="spacer"></span>' +
+       (open && it.passage.length > 6 ? foldBtn(it, open, it.passage.length) : '') + speakBtn('passage') + '</div>';
+  if(open){
+    h += '<div class="passage reading">';
+    for(var i=0;i<it.passage.length;i++){
+      h += '<div class="sent static" data-i="' + i + '">' + esc(it.passage[i]) + '</div>';
+    }
+    h += '</div>';
+  } else {
+    h += '<div class="passage reading collapsed">';
+    for(var k=0;k<3 && k<it.passage.length;k++){
+      h += '<div class="sent static">' + esc(it.passage[k]) + '</div>';
+    }
+    h += '<div class="passageFade"></div></div>';
+    h += '<button class="peekBtn" data-act="passage-toggle" data-id="' + it.id + '">📖 지문 다시보기 (전체 ' + it.passage.length + '문장)</button>';
   }
   h += '</div>';
   return h;
@@ -6719,7 +6748,7 @@ function showLoading(){
   app.innerHTML = '<div class="loadingWrap"><div class="loadingCard">' +
     '<div class="loadingLeaf">' + leafMark() + '</div>' +
     '<div class="loadingTitle">생각탐험대</div>' +
-    '<div class="loadingSub">문항 270개를 불러오는 중이에요…</div>' +
+    '<div class="loadingSub">문항 540개를 불러오는 중이에요…</div>' +
     '<div class="loadingBar"><i></i></div>' +
     '<div class="loadingHint">처음 한 번만 조금 걸려요.</div></div></div>';
 }
@@ -6818,6 +6847,10 @@ function firstChoiceItem(trackId){
 
 function selfTest(){
   var out = { ok:true, errors:[], renders:{}, checks:[], samples:{} };
+  function flatText(s){
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&[a-z#0-9]+;/gi, '').replace(/[^0-9A-Za-z가-힣]/g, '');
+  }
   function R(name, fn){
     try{
       var html = fn();
@@ -6872,6 +6905,27 @@ function selfTest(){
         state.stepIdx = 0;
         state.passageOpen = {};
         var missionHtml = R('mission:' + it.id, viewMission);
+        /* 지문·이야기가 화면 HTML 에 실제로 실렸는지 확인 (누락 회귀 방지) */
+        var mFlat = flatText(missionHtml);
+        if(it.passage){
+          /* 접힌 상태로 그려지는 긴 지문(7문장 이상)은 앞 3문장만 확인한다 */
+          var pvShown = (it.passage.length >= 7 && it.type !== 'highlight') ? 3 : it.passage.length;
+          for(var pc=0; pc<pvShown; pc++){
+            var pt = flatText(it.passage[pc]);
+            if(pt.length > 3 && mFlat.indexOf(pt.slice(0, 14)) < 0){
+              out.errors.push('passage not rendered: ' + it.id + ' #' + pc); out.ok = false;
+            }
+          }
+        }
+        if(it.story){
+          var sLines = String(it.story).split('\n');
+          for(var sc=0; sc<sLines.length; sc++){
+            var stl = flatText(sLines[sc]);
+            if(stl.length > 3 && mFlat.indexOf(stl.slice(0, 14)) < 0){
+              out.errors.push('story not rendered: ' + it.id + ' #' + sc); out.ok = false;
+            }
+          }
+        }
         if(tk === 'g12' && i === 3) out.samples.mission = missionHtml;
 
         if(it.explain){
