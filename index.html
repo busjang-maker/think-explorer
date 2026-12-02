@@ -8,8 +8,8 @@
 <meta http-equiv="Expires" content="0">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FAF6EC">
-<meta name="description" content="생각탐험대 v3.2 - 문해력·사고력·문제해결력 + 두뇌 트레이닝 미니게임 3종 + 부모님 진행과정 대시보드 + 친구 2인 대결(한 폰 Pass &amp; Play)·9글자 도전 코드(서버 없이 링크·코드로 공유)를 담은 초등 학습 시제품. 외부 라이브러리·외부 이미지·외부 오디오 0개, 단일 HTML.">
-<title>생각탐험대 · 생각 탐험 v3</title>
+<meta name="description" content="생각탐험대 v4 - 초1·2 새싹·초3·4 나무·초5·6 숲 9개 문항 뱅크 270문항. 문해력·사고력·문제해결력 + 전용 SVG 장면 일러스트 + 문장 단위 한국어 읽어주기(속도 3단계) + 두뇌게임 3종 + 부모님 진행 대시보드 + 친구 2인 대결·9글자 도전 코드. 외부 라이브러리·이미지·오디오 0개.">
+<title>생각탐험대 v4 · 생각 탐험</title>
 <style>
 :root{
   --bg:#FAF6EC; --bg-2:#F3EBD9; --paper:#FFFFFF;
@@ -933,6 +933,30 @@ textarea.pCode{font-family:ui-monospace,"Menlo","Consolas",monospace;font-size:.
 .dDraw{background:#F1ECE0;color:#6C6A58;border-color:#DED3BF}
 .dLose{background:#FBE9E4;color:#A6402B;border-color:#EFCDC4}
 
+
+/* ===== v4 · 장면 일러스트 · 읽기 속도 · 로딩 ===== */
+.sceneBox{margin:10px 0 12px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.sceneBox .sceneSvg{display:block;width:100%;height:auto;aspect-ratio:400/190}
+.sceneCap{font-size:.72rem;color:var(--sub-2);padding:6px 12px 8px;background:#FFFDF8;border-top:1px solid #F1E8D8}
+.vizScene{padding:0;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:#fff}
+.vizScene .sceneSvg{display:block;width:100%;height:auto;aspect-ratio:400/190}
+.vizCap{font-size:.76rem;color:var(--sub);padding:6px 11px 9px;background:#FFFDF8;border-top:1px solid #F1E8D8}
+.storyLine{margin:0 0 4px}
+.passage .sent.readingNow,.storyLine.readingNow,.qtitle.readingNow,.prompt.readingNow,.fbMsg.readingNow,.stepBody.readingNow{
+  background:#FFF3C4;box-shadow:0 0 0 3px #FFF3C4;border-radius:6px;transition:background .18s}
+.rateBtn .rateX{font-size:.62rem;font-weight:900;letter-spacing:-.02em;display:block;line-height:1.1}
+.rateBtn .lbl{font-size:.58rem}
+.loadingWrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.loadingCard{text-align:center;background:#FFFDF8;border:1px solid var(--line);border-radius:24px;padding:30px 26px;box-shadow:var(--shadow-m);max-width:340px}
+.loadingLeaf{width:46px;height:46px;margin:0 auto 6px}
+.loadingLeaf svg{width:100%;height:100%}
+.loadingTitle{font-size:1.35rem;font-weight:900;letter-spacing:-.03em}
+.loadingSub{font-size:.88rem;color:var(--sub);margin-top:6px}
+.loadingBar{height:8px;border-radius:99px;background:#F0E7D6;overflow:hidden;margin:16px 0 8px}
+.loadingBar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#8CC7A6,#2E7D5B);animation:teLoad 1.1s ease-in-out infinite alternate}
+@keyframes teLoad{from{transform:translateX(-20%)}to{transform:translateX(170%)}}
+.loadingHint{font-size:.74rem;color:var(--sub-2)}
+
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .mascotWrap svg.mascot{animation:none!important}
@@ -945,8 +969,9 @@ textarea.pCode{font-family:ui-monospace,"Menlo","Consolas",monospace;font-size:.
 
 <script>
 var ENTRY_CODE = '5883';           /* 판매용 입장 코드 — 여기 한 곳만 바꾸면 됨 */
-var STORE_KEY  = 'eduapp_v3';
-var STORE_KEY_OLD = 'eduapp_v2';   /* v2 기록이 있으면 한 번만 이어받음 */
+var STORE_KEY  = 'think_explorer_v4';
+var STORE_KEY_OLD = 'eduapp_v3';   /* v3 기록이 있으면 학습 통계만 한 번 이어받음 */
+var APP_VERSION = 'v4.1';
 
 var AXES = {
   lit:   { id:'lit',   name:'문해력',     icon:'📖', color:'#2E7D5B', soft:'#E6F3EC',
@@ -992,131 +1017,9 @@ var TRACKS = {
   g12: {
     id:'g12', grade:'초1·2', stage:'새싹', name:'새싹 탐험', lvl:'12', mascot:'squirrel',
     sub:'짧은 이야기로 생각 첫걸음',
-    intro:'네 문장짜리 짧은 이야기를 읽고, 누가 무엇을 했는지 찾아요. 그림처럼 눌러 보며 배워요.',
-    estMin:10,
-    items:[
-
-    /* ---------- 문해력 1 : 근거 문장 하나 ---------- */
-    {
-      id:'g12-lit-1', axis:'lit', type:'highlight', kind:'근거 찾기',
-      title:'창문을 닫은 사람은 누구?',
-      prompt:'창문을 닫은 사람이 누구인지 알려 주는 문장을 <b>1개</b> 골라 봐.',
-      passage:[
-        '아침에 교실에 왔더니 창문이 활짝 열려 있었어요.',
-        '책상 위에 있던 종이가 바람에 날렸어요.',
-        '지민이가 달려가서 창문을 꼭 닫았어요.',
-        '교실이 다시 조용해졌어요.'
-      ],
-      need:1, maxPick:1, answer:[2],
-      hint:'“누가 무엇을 했는지”를 말한 문장을 찾아봐. 종이가 날린 것은 일어난 일이야.',
-      explain:[
-        { t:'1단계 · 무엇을 묻는지', d:'“누가 창문을 닫았나”를 알고 싶어요. 사람 이름이 나오는 문장을 찾아야 해요.',
-          viz:{type:'check', rows:[{t:'지민이가 창문을 닫았다 → 사람이 한 일', ok:true},{t:'종이가 날렸다 → 그냥 일어난 일', ok:false}]} },
-        { t:'2단계 · 문장 속에서 찾기', d:'3번 문장에 “지민이가 … 창문을 꼭 닫았어요”라고 나와요. 이 문장 하나로 답을 알 수 있어요.',
-          viz:{type:'flow', nodes:['지민이가 달려감','창문을 닫음','교실이 조용해짐']} },
-        { t:'3단계 · 스스로 확인하기', d:'고른 문장만 읽어 보세요. “누가 닫았는지”가 그 문장 안에 있나요? 있으면 정답이에요.',
-          viz:{type:'check', rows:[{t:'고른 문장만 읽어도 답이 보인다', ok:true}]} }
-      ]
-    },
-
-    /* ---------- 문해력 2 : 처음 일어난 일 ---------- */
-    {
-      id:'g12-lit-2', axis:'lit', type:'choice', kind:'차례 알기',
-      title:'가장 먼저 일어난 일은?',
-      prompt:'이야기에서 가장 먼저 일어난 일을 골라 봐.',
-      passageRef:'g12-lit-1',
-      options:[
-        {t:'창문이 활짝 열려 있었다.'},
-        {t:'종이가 바람에 날렸다.'},
-        {t:'지민이가 창문을 닫았다.'}
-      ],
-      answer:0,
-      hint:'이야기는 처음 → 다음 → 나중 순서로 이어져. 첫 번째 문장부터 읽어 봐.',
-      explain:[
-        { t:'1단계 · 순서표를 그려 보기', d:'일이 생긴 차례대로 놓아 봐요. ① 창문이 열림 → ② 종이가 날림 → ③ 창문을 닫음.',
-          viz:{type:'flow', nodes:['창문이 열려 있음','종이가 날림','창문을 닫음']} },
-        { t:'2단계 · 첫 문장 확인', d:'“아침에 교실에 왔더니 창문이 활짝 열려 있었어요.” 이게 맨 처음 일이에요.',
-          viz:{type:'check', rows:[{t:'창문이 열려 있었다 → 첫 번째', ok:true},{t:'지민이가 닫았다 → 마지막', ok:false}]} },
-        { t:'3단계 · 왜 순서가 중요할까', d:'순서를 알면 “왜 그런 일이 생겼는지”도 차례로 생각할 수 있어요.',
-          viz:{type:'flow', nodes:['먼저','그다음','마지막']} }
-      ]
-    },
-
-    /* ---------- 사고력 1 : 까닭 찾기 ---------- */
-    {
-      id:'g12-think-1', axis:'think', type:'choice', kind:'까닭 찾기',
-      title:'현수는 왜 넘어졌을까?',
-      story:'쉬는 시간에 현수는 친구들과 운동장에서 달리기 놀이를 했어요.\n현수가 신나게 달리다가 그만 넘어졌어요.\n일어나 보니 신발 끈이 풀려 있었어요.\n현수는 무릎이 조금 아팠어요.',
-      prompt:'현수가 넘어진 까닭으로 가장 알맞은 것은?',
-      options:[
-        {t:'신발 끈이 풀려서'},
-        {t:'비가 많이 와서'},
-        {t:'배가 고파서'}
-      ],
-      answer:0,
-      hint:'이야기 속에서 현수의 발에 무슨 일이 있었는지 찾아봐. 비가 왔다는 말은 있었나?',
-      explain:[
-        { t:'1단계 · 일어난 일 찾기', d:'현수가 넘어졌어요. 그리고 신발 끈이 풀려 있었어요. 이 두 가지를 이어 봐요.',
-          viz:{type:'check', rows:[{t:'넘어졌다 → 일어난 일', ok:true},{t:'신발 끈이 풀렸다 → 까닭이 될 수 있음', ok:true}]} },
-        { t:'2단계 · 이야기에 없는 것 지우기', d:'비가 왔다는 말도, 배가 고프다는 말도 이야기에 없어요. 없는 것은 까닭이 될 수 없어요.',
-          viz:{type:'check', rows:[{t:'비가 왔다 → 이야기에 없음', ok:false},{t:'배가 고팠다 → 이야기에 없음', ok:false}]} },
-        { t:'3단계 · 까닭과 결과 잇기', d:'신발 끈이 풀리면 발이 걸려 넘어질 수 있어요. 그래서 답은 “신발 끈이 풀려서”예요.',
-          viz:{type:'flow', nodes:['신발 끈이 풀림','발이 걸림','넘어짐']} }
-      ]
-    },
-
-    /* ---------- 문제해결력 1 : 가방 싸기 위젯 ---------- */
-    {
-      id:'g12-solve-1', axis:'solve', type:'bag', kind:'골라 담기',
-      title:'소풍 가방을 싸 봐',
-      story:'오늘은 소풍 가는 날이에요.\n가게에서 무엇을 살지 골라야 해요.\n가방은 1kg까지만 들 수 있어요.\n물통과 김밥은 꼭 챙겨야 해요.',
-      prompt:'1kg을 넘지 않게 가방을 싸 봐. 무엇을 넣을까?',
-      cap:1, base:[], need:['water','lunch'],
-      conditions:[
-        {k:'water', t:'물통 꼭 챙기기'},
-        {k:'lunch', t:'김밥 꼭 챙기기'}
-      ],
-      items:[
-        {k:'water', n:'💧 물통', w:0.4, line:'물통을 챙겼어요. 목마를 때 마셔요.'},
-        {k:'lunch', n:'🍙 김밥', w:0.3, line:'김밥을 챙겼어요. 점심이 든든해요.'},
-        {k:'snack', n:'🍪 과자', w:0.2, line:'과자는 가볍고 맛있어요.'},
-        {k:'ball',  n:'⚽ 공',   w:0.5, line:'공은 재미있지만 무거워요.'},
-        {k:'doll',  n:'🧸 인형', w:0.6, line:'인형은 정말 무거워요.'}
-      ],
-      hint:'물통 0.4kg + 김밥 0.3kg = 0.7kg. 1kg까지는 0.3kg이 남았어.',
-      explain:[
-        { t:'1단계 · 꼭 챙길 것부터', d:'물통과 김밥을 먼저 넣어요. 0.4 + 0.3 = 0.7kg이에요.',
-          viz:{type:'bar', cap:1, unit:'kg', rows:[{label:'물통', v:0.4},{label:'김밥', v:0.3}]} },
-        { t:'2단계 · 남은 무게', d:'1kg − 0.7kg = 0.3kg. 이만큼 더 넣을 수 있어요.',
-          viz:{type:'bar', cap:1, unit:'kg', rows:[{label:'지금까지', v:0.7},{label:'남은 무게', v:0.3}]} },
-        { t:'3단계 · 무엇을 더 넣을까', d:'과자(0.2kg)는 넣어도 0.9kg이라 괜찮아요. 공(0.5kg)이나 인형(0.6kg)은 넘어요.',
-          viz:{type:'check', rows:[{t:'과자 +0.2 = 0.9kg → 괜찮아요', ok:true},{t:'공 +0.5 = 1.2kg → 넘어요', ok:false}]} }
-      ]
-    },
-
-    /* ---------- 문제해결력 2 : 조건이 바뀌면 ---------- */
-    {
-      id:'g12-solve-2', axis:'solve', type:'choice', kind:'다시 고르기',
-      title:'과자가 다 팔렸어!',
-      story:'가게에 갔더니 과자가 다 팔렸어요.\n대신 사과(0.2kg)가 있어요.\n지금 가방에는 물통과 김밥까지 0.7kg이 들어 있어요.\n무엇을 넣어야 할까요?',
-      prompt:'1kg을 넘지 않으면서 가장 알맞은 선택은?',
-      options:[
-        {t:'사과(0.2kg)를 넣는다.'},
-        {t:'공(0.5kg)을 넣는다.'},
-        {t:'인형(0.6kg)을 넣는다.'}
-      ],
-      answer:0,
-      hint:'가방은 1kg까지예요. 지금 0.7kg이니 0.3kg까지만 더 넣을 수 있어요.',
-      explain:[
-        { t:'1단계 · 남은 무게', d:'1kg − 0.7kg = 0.3kg. 0.3kg보다 가벼운 것만 넣을 수 있어요.',
-          viz:{type:'bar', cap:1, unit:'kg', rows:[{label:'지금 가방', v:0.7},{label:'남은 무게', v:0.3}]} },
-        { t:'2단계 · 하나씩 재 보기', d:'사과 0.2 → 0.9kg (괜찮아요) / 공 0.5 → 1.2kg (넘어요) / 인형 0.6 → 1.3kg (넘어요).',
-          viz:{type:'check', rows:[{t:'사과 = 0.9kg → 들어가요', ok:true},{t:'공 = 1.2kg → 넘어요', ok:false},{t:'인형 = 1.3kg → 넘어요', ok:false}]} },
-        { t:'3단계 · 다시 고르는 습관', d:'조건이 바뀌면 “무엇이 꼭 필요한지”부터 다시 확인하는 게 문제해결이에요.',
-          viz:{type:'flow', nodes:['조건 확인','무게 재기','다시 고르기']} }
-      ]
-    }
-    ]
+    intro:'짧은 이야기에서 누가 무엇을 했는지 찾고, 생활 속 조건을 따져 해결해요. 한 번에 30문항(문해·사고·해결 각 10문항)을 풀어요.',
+    estMin:25,
+    items:[]
   },
 
   /* ==========================================================
@@ -1125,171 +1028,9 @@ var TRACKS = {
   g34: {
     id:'g34', grade:'초3·4', stage:'나무', name:'나무 탐험', lvl:'34', mascot:'fox',
     sub:'근거를 찾아 따지는 탐험',
-    intro:'중간 길이 이야기에서 근거를 찾고, 까닭과 결과를 이어요. 저울·가방 위젯으로 직접 만져 봐요.',
-    estMin:18,
-    items:[
-
-    /* ---------- 문해력 1 : 근거 하이라이트 ---------- */
-    {
-      id:'g34-lit-1', axis:'lit', type:'highlight', kind:'근거 찾기',
-      title:'상추가 시든 까닭을 찾아라',
-      prompt:'상추가 왜 시들었는지 알려 주는, <b>직접 보고 만져서 확인한 사실</b>을 담은 문장 2개를 골라 봐.',
-      passage:[
-        '지난주 금요일, 우리 반은 학교 뒤 텃밭에 상추 모종 열 개를 심었다.',
-        '텃밭을 맡은 지우는 그날 물을 흠뻑 주고, 물뿌리개를 텃밭 옆에 두고 집에 갔다.',
-        '월요일 아침, 텃밭에 가 보니 상추 잎이 모두 축 늘어져 있었다.',
-        '물뿌리개는 텃밭 옆에 그대로 있었고, 안에 남은 물은 손바닥만큼도 되지 않았다.',
-        '손으로 흙을 만져 보니, 흙이 부스러질 만큼 바싹 말라 있었다.',
-        '선생님은 다음 주에 상추를 수확할 수 있을지 걱정하셨다.',
-        '민서는 “상추가 심심해서 시든 것 같아”라고 말했지만, 그것은 민서의 생각이지 직접 확인한 것은 아니었다.'
-      ],
-      need:2, maxPick:3, answer:[3,4],
-      hint:'“물이 모자랐는지”를 알려면 물뿌리개와 흙이 어땠는지 본 문장을 찾아야 해. 잎이 축 늘어진 것은 결과이고, 민서의 말은 생각이야.',
-      explain:[
-        { t:'1단계 · 무엇을 묻고 있나', d:'“왜 시들었나”를 알려면 원인을 직접 본 사실이 필요해. 잎이 축 늘어진 모습은 결과일 뿐이야.',
-          viz:{type:'check', rows:[{t:'잎이 축 늘어짐 → 결과', ok:false},{t:'흙이 말라 있음 → 원인을 본 사실', ok:true}]} },
-        { t:'2단계 · 문장 하나씩 살펴보기', d:'물뿌리개에 남은 물이 거의 없었다는 것, 흙이 바싹 말랐다는 것. 이 두 가지가 “물이 모자랐다”를 보여 줘.',
-          viz:{type:'check', rows:[{t:'물뿌리개에 남은 물이 손바닥만큼도 없었다', ok:true},{t:'흙이 부스러질 만큼 말라 있었다', ok:true},{t:'민서의 “심심해서”는 생각', ok:false}]} },
-        { t:'3단계 · 원인과 결과를 이어 보기', d:'관찰한 사실을 이어 붙이면 까닭이 보여.',
-          viz:{type:'flow', nodes:['물이 거의 없음','흙이 바싹 마름','상추 잎이 시듦']} }
-      ]
-    },
-
-    /* ---------- 문해력 2 : 요약 ---------- */
-    {
-      id:'g34-lit-2', axis:'lit', type:'choice', kind:'요약하기',
-      title:'한 문장으로 줄이면?',
-      prompt:'이 글의 중심 내용을 가장 잘 담은 문장을 골라 봐.',
-      passageRef:'g34-lit-1',
-      options:[
-        {t:'우리 반은 텃밭에 상추 모종 열 개를 심었다.'},
-        {t:'상추가 시든 것은 물이 모자랐기 때문이며, 물뿌리개에 남은 물이 거의 없고 흙이 말라 있었다는 사실로 알 수 있다.'},
-        {t:'민서는 상추가 심심해서 시든 것 같다고 말했다.'}
-      ],
-      answer:1,
-      hint:'요약은 “무슨 일이 있었고, 그 까닭이 무엇인지”를 함께 담아야 해. 한 가지만 담은 문장은 요약이 아니라 한 조각이야.',
-      explain:[
-        { t:'1단계 · 세 문장의 크기 비교', d:'첫 문장은 너무 작아. 글의 한 부분만 담았어.',
-          viz:{type:'check', rows:[{t:'“상추를 심었다” → 한 조각', ok:false},{t:'“물이 모자라 시들었다” + 근거 → 중심', ok:true}]} },
-        { t:'2단계 · 생각과 사실 구분', d:'민서의 말은 글 속 인물의 생각이야. 요약에는 확인된 내용이 들어가야 해.',
-          viz:{type:'check', rows:[{t:'민서의 “심심해서” = 생각', ok:false},{t:'물이 없었다 = 확인한 사실', ok:true}]} },
-        { t:'3단계 · 좋은 요약의 세 가지', d:'① 무엇이 문제였는지 ② 왜 그런지 ③ 어떻게 알았는지. 이 셋이 한 문장에 있으면 좋은 요약이야.',
-          viz:{type:'flow', nodes:['무엇이 문제','왜 그런지','어떻게 알았는지']} }
-      ]
-    },
-
-    /* ---------- 문해력 3 : 질문 만들기 ---------- */
-    {
-      id:'g34-lit-3', axis:'lit', type:'open', kind:'질문 만들기',
-      title:'내 질문을 만들어 봐',
-      prompt:'이 글을 읽고 더 알고 싶은 것을 질문 한 가지로 만들어 봐. “왜”, “어떻게”, “만약”으로 시작해도 좋아.',
-      guides:['상추는 물을 하루에 얼마나 주면 좋을까?','만약 물을 준 다음 날 비가 오면 어떻게 될까?'],
-      min:8, placeholder:'예: 상추는 물을 하루에 얼마나 주면 좋을까?'
-    },
-
-    /* ---------- 사고력 1 : 원인-결과 + 이유 ---------- */
-    {
-      id:'g34-think-1', axis:'think', type:'choice', kind:'까닭과 결과',
-      title:'흙은 왜 책상 위에 흩어졌을까?',
-      story:'체육 시간이 끝나고 교실로 돌아오니, 창가에 두었던 우리 조 화분의 흙이 책상 위에 흩어져 있었다.\n창문은 닫혀 있었고, 화분은 쓰러지지 않았다. 화분 옆 바닥에는 물이 조금 떨어져 있었다.\n그때 급식실에서 돌아온 친구가 말했다. “복도에서 뛰던 3반 친구들이 우리 교실 문을 확 열고 지나갔어.”',
-      prompt:'흙이 책상 위에 흩어진 까닭으로 가장 알맞은 것은?',
-      options:[
-        {t:'바람이 창문을 열고 들어와서'},
-        {t:'누군가 화분을 일부러 엎어서'},
-        {t:'3반 친구들이 문을 세게 열어서 생긴 바람 때문에'},
-        {t:'물을 너무 많이 줘서'}
-      ],
-      answer:2,
-      reason:{ prompt:'왜 그렇게 생각했어? 그 까닭이 되는 사실을 골라 봐.',
-        options:[
-          {t:'창문이 닫혀 있었고, 화분이 쓰러지지 않았기 때문'},
-          {t:'급식실에서 돌아온 친구가 있었기 때문'},
-          {t:'화분 옆에 물이 조금 떨어져 있었기 때문'}
-        ], answer:0 },
-      hint:'창문은 닫혀 있었고 화분은 쓰러지지 않았어. 그런데 흙은 움직였지. 흙을 움직인 힘은 어디서 왔을까?',
-      explain:[
-        { t:'1단계 · 틀린 까닭 지워 보기', d:'창문이 닫혀 있으면 바깥 바람은 들어올 수 없어. 화분이 서 있으면 엎어지지도 않았지.',
-          viz:{type:'check', rows:[{t:'창문이 닫혀 있었다', ok:false},{t:'화분이 쓰러지지 않았다', ok:false},{t:'문이 세게 열렸다는 말이 있다', ok:true}]} },
-        { t:'2단계 · 힘의 이동을 따라가기', d:'문이 갑자기 열리면 공기가 밀려 들어와. 그 바람이 가벼운 흙을 들뜨게 해.',
-          viz:{type:'flow', nodes:['문이 확 열림','공기가 밀려 들어옴','흙이 흩어짐']} },
-        { t:'3단계 · 모든 사실이 맞아떨어지나', d:'흙이 흩어짐, 물이 조금 튐, 창문은 닫힘. 이 세 가지가 한 번에 설명돼.',
-          viz:{type:'check', rows:[{t:'흙이 흩어짐 → 설명됨', ok:true},{t:'물이 조금 튐 → 설명됨', ok:true},{t:'창문은 닫힘 → 설명됨', ok:true}]} }
-      ]
-    },
-
-    /* ---------- 사고력 2 : 저울 위젯 ---------- */
-    {
-      id:'g34-think-2', axis:'think', type:'scale', kind:'원리 만져 보기',
-      title:'저울을 수평으로 만들어 봐',
-      prompt:'왼쪽 접시에는 5kg 추가, 오른쪽 접시에는 1kg 추가 있어. <b>오른쪽에만</b> 추를 더 올려서 저울을 수평으로 만들어 봐. 1kg·2kg·3kg 추가 각각 하나씩 있고, 한 번에 두 개까지만 올릴 수 있어.',
-      left:5, right:1, weights:[1,2,3], maxAdd:2,
-      hint:'수평은 양쪽 무게가 같을 때 생겨. 오른쪽도 5kg이 되어야 하니, 지금 1kg에서 몇 kg을 더 올려야 할까?',
-      explain:[
-        { t:'1단계 · 수평의 약속', d:'수평은 “왼쪽 무게 = 오른쪽 무게”일 때만 생겨.',
-          viz:{type:'scale', left:5, right:5} },
-        { t:'2단계 · 더 필요한 무게 구하기', d:'5kg − 1kg = 4kg. 오른쪽에 4kg을 더 올려야 해.',
-          viz:{type:'bar', cap:5, unit:'kg', rows:[{label:'왼쪽', v:5},{label:'오른쪽', v:1},{label:'더 필요', v:4}]} },
-        { t:'3단계 · 4kg을 만드는 조합', d:'3kg + 1kg = 4kg. 2kg은 하나뿐이라 2kg+2kg은 만들 수 없어. 그래서 답은 3kg과 1kg이야.',
-          viz:{type:'check', rows:[{t:'3kg + 1kg = 4kg', ok:true},{t:'2kg + 2kg → 2kg 추가 하나뿐', ok:false},{t:'2kg + 1kg = 3kg → 모자람', ok:false}]} }
-      ]
-    },
-
-    /* ---------- 문제해결력 1 : 가방 ---------- */
-    {
-      id:'g34-solve-1', axis:'solve', type:'bag', kind:'이야기 미션',
-      title:'민준이의 소풍 가방',
-      story:'너는 소풍 준비 대장 민준이야. 가방에는 이미 물통(0.5kg)과 도시락(0.6kg)이 들어 있어.\n가방은 2kg까지만 들 수 있어. 아침부터 하늘에 구름이 잔뜩 꼈어.',
-      prompt:'오늘의 조건을 모두 지키면서 가방을 싸 봐. 무엇을 넣을까?',
-      cap:2, base:[{n:'물통', w:0.5},{n:'도시락', w:0.6}],
-      need:['mat','umbrella','snack'],
-      conditions:[
-        {k:'umbrella', t:'비가 올 수 있어요 → 우산'},
-        {k:'mat', t:'점심은 돗자리 위에서'},
-        {k:'snack', t:'간식 꼭 챙기기'}
-      ],
-      items:[
-        {k:'mat',      n:'돗자리', w:0.4, line:'돗자리를 챙기니 점심이 기다려져.'},
-        {k:'umbrella', n:'우산',   w:0.3, line:'우산을 챙기니 마음이 든든해.'},
-        {k:'snack',    n:'과자',   w:0.2, line:'과자는 언제나 옳아.'},
-        {k:'book',     n:'만화책', w:0.5, line:'만화책은 재미있지만 무거워.'},
-        {k:'camera',   n:'카메라', w:0.6, line:'카메라는 정말 무거워.'},
-        {k:'hat',      n:'모자',   w:0.1, line:'모자는 가볍지만 오늘은 흐려.'}
-      ],
-      hint:'남은 무게는 0.9kg이야. 꼭 챙길 세 가지를 먼저 골라 보고, 무게 막대가 2kg을 넘지 않는지 확인해 봐.',
-      explain:[
-        { t:'1단계 · 남은 무게 알기', d:'2kg − (0.5 + 0.6) = 0.9kg. 이 안에서 골라야 해.',
-          viz:{type:'bar', cap:2, unit:'kg', rows:[{label:'물통+도시락', v:1.1},{label:'남은 무게', v:0.9}]} },
-        { t:'2단계 · 꼭 챙길 세 가지', d:'우산 0.3 + 돗자리 0.4 + 과자 0.2 = 0.9kg. 딱 남은 무게와 같아.',
-          viz:{type:'bar', cap:2, unit:'kg', rows:[{label:'우산', v:0.3},{label:'돗자리', v:0.4},{label:'과자', v:0.2}]} },
-        { t:'3단계 · 하나 더 넣으면?', d:'모자(0.1kg)만 넣어도 2.1kg이 되어 가방이 버티지 못해. 그래서 오늘은 세 가지가 최선이야.',
-          viz:{type:'check', rows:[{t:'우산+돗자리+과자 = 2.0kg', ok:true},{t:'+모자 = 2.1kg → 초과', ok:false}]} }
-      ]
-    },
-
-    /* ---------- 문제해결력 2 : 조건 변경 ---------- */
-    {
-      id:'g34-solve-2', axis:'solve', type:'choice', kind:'다시 계획하기',
-      title:'우산이 다 팔렸다!',
-      story:'가게에 갔더니 우산이 모두 팔렸어. 대신 가벼운 비닐 우비(0.2kg)가 있어.\n지금 가방에는 물통·도시락·돗자리·과자까지 1.7kg이 들어 있어.',
-      prompt:'가장 알맞은 선택은?',
-      options:[
-        {t:'비닐 우비를 사서 우산 대신 챙긴다.'},
-        {t:'아무것도 챙기지 않고 그냥 간다.'},
-        {t:'우비와 만화책(0.5kg)을 함께 챙긴다.'},
-        {t:'도시락을 빼고 우비와 카메라(0.6kg)를 챙긴다.'}
-      ],
-      answer:0,
-      hint:'두 가지를 함께 봐야 해. 2kg을 넘지 않는지, 그리고 꼭 필요한 것이 빠지지 않았는지.',
-      explain:[
-        { t:'1단계 · 무게부터 확인', d:'1.7 + 0.2 = 1.9kg. 우비만 더하면 2kg 안에 들어와.',
-          viz:{type:'bar', cap:2, unit:'kg', rows:[{label:'지금 가방', v:1.7},{label:'+우비', v:1.9}]} },
-        { t:'2단계 · 다른 선택은?', d:'우비+만화책은 2.4kg으로 초과. 도시락을 빼면 점심을 못 먹어.',
-          viz:{type:'check', rows:[{t:'우비+만화책 = 2.4kg → 초과', ok:false},{t:'도시락 없음 → 점심 불가', ok:false}]} },
-        { t:'3단계 · 조건이 바뀌면 다시 재기', d:'계획이 틀어지면 “무엇이 꼭 필요한가”부터 다시 확인하는 습관이 문제해결력이야.',
-          viz:{type:'flow', nodes:['조건 확인','무게 재기','다시 고르기']} }
-      ]
-    }
-    ]
+    intro:'중간 길이 글에서 근거를 찾고 까닭과 결과를 이어요. 저울·가방·시간 계획 위젯으로 직접 만져 봐요. 한 번에 30문항.',
+    estMin:30,
+    items:[]
   },
 
   /* ==========================================================
@@ -1298,205 +1039,699 @@ var TRACKS = {
   g56: {
     id:'g56', grade:'초5·6', stage:'숲', name:'숲 탐험', lvl:'56', mascot:'owl',
     sub:'근거로 따지고 절충하는 탐험',
-    intro:'자료와 조건을 함께 읽고, 주장이 맞는지 반례까지 따져요. 시간·동선 시뮬레이터로 계획을 세워요.',
-    estMin:22,
-    items:[
-
-    /* ---------- 문해력 1 : 근거 2개 ---------- */
-    {
-      id:'g56-lit-1', axis:'lit', type:'highlight', kind:'근거 찾기',
-      title:'텃밭 규칙은 왜 지켜지지 않았을까',
-      prompt:'“매일 물 주기” 규칙이 지켜지지 않은 <b>까닭</b>을 보여 주는 문장 2개를 골라 봐.',
-      passage:[
-        '우리 학교 5학년은 지난달부터 옥상 텃밭을 맡아 가꾸고 있다.',
-        '처음에는 “매일 아침 10분씩 물을 준다”는 규칙을 정했다.',
-        '그런데 3주 동안의 기록을 보면, 월요일마다 흙이 지나치게 젖어 있었고, 목요일에는 흙이 마른 날이 세 번 있었다.',
-        '까닭을 찾아보니, 주말에는 물을 줄 사람이 없어 월요일 담당이 밀린 만큼 한꺼번에 물을 주었고, 평일에는 담당이 등교하지 않으면 아무도 대신 주지 않았다.',
-        '또 방학이나 재량휴업일처럼 학교에 오지 않는 날에는 물을 줄 사람 자체가 없었다.',
-        '반 대표는 “물을 주는 날을 두 배로 늘리자”고 제안했다.',
-        '하지만 흙이 젖거나 마른 날이 생긴 까닭은 물을 주는 횟수가 아니라, 물을 줄 사람이 빠졌기 때문이었다.',
-        '다른 친구는 “자동 급수 화분으로 바꾸자”고 했다. 값은 비싸지만 사람이 없어도 된다.',
-        '또 다른 친구는 “담당을 두 명으로 늘리고, 학교에 오지 않는 날은 앞뒤 날에 물을 나눠 주자”고 했다.',
-        '우리 반은 세 가지 방법 중 무엇을 고를지 다음 주에 정하기로 했다.'
-      ],
-      need:2, maxPick:3, answer:[3,4],
-      hint:'“며칠 비가 안 와서” 같은 날씨가 아니라, 사람과 관련된 까닭을 찾아봐. 증상(3번)과 결론(7번)은 까닭이 아니야.',
-      explain:[
-        { t:'1단계 · 증상과 원인 구분', d:'월요일에 흙이 젖고 목요일에 말랐다는 것은 “무슨 일이 생겼나”예요. 왜 그런지는 아직 몰라.',
-          viz:{type:'check', rows:[{t:'흙이 젖음·마름 → 증상', ok:false},{t:'담당이 빠짐 → 원인', ok:true}]} },
-        { t:'2단계 · 원인을 말한 문장 찾기', d:'4번은 “사람이 등교하지 않으면 아무도 대신 주지 않았다”, 5번은 “학교에 오지 않는 날엔 줄 사람이 없었다”. 둘 다 원인이야.',
-          viz:{type:'check', rows:[{t:'담당이 등교하지 않으면 대신 주는 사람이 없음', ok:true},{t:'휴업일에는 물을 줄 사람이 없음', ok:true},{t:'“두 배로 늘리자”는 제안', ok:false}]} },
-        { t:'3단계 · 원인과 해결책 연결', d:'원인이 “사람이 빠짐”이므로, 횟수를 늘리는 제안은 원인을 건드리지 못해.',
-          viz:{type:'flow', nodes:['사람이 빠짐','날을 늘리면?','빠지는 날도 늘어남']} }
-      ]
-    },
-
-    /* ---------- 문해력 2 : 요약 ---------- */
-    {
-      id:'g56-lit-2', axis:'lit', type:'choice', kind:'요약하기',
-      title:'이 글을 한 문장으로',
-      prompt:'이 글의 중심 내용을 가장 잘 담은 문장을 골라 봐.',
-      passageRef:'g56-lit-1',
-      options:[
-        {t:'우리 반은 옥상 텃밭을 맡았고, 물을 주는 사람이 없어서 흙이 젖었다.'},
-        {t:'매일 아침 물을 주는 규칙은 사람이 빠지거나 학교에 오지 않는 날에는 지켜지기 어려웠고, 우리 반은 그 까닭을 확인한 뒤 세 가지 해결 방법 중 하나를 고르기로 했다.'},
-        {t:'자동 급수 화분은 값이 비싸지만 가장 좋은 방법이므로 그것을 고르기로 했다.'}
-      ],
-      answer:1,
-      hint:'요약에는 ① 규칙 ② 왜 어려웠는지 ③ 무엇을 하기로 했는지가 모두 들어가야 해. 지문에 없는 결정을 넣으면 안 돼.',
-      explain:[
-        { t:'1단계 · 인과가 뒤집힌 문장', d:'첫 문장은 “사람이 없어서 흙이 젖었다”고 해. 실제로는 사람이 빠져서 어떤 날은 넘치고 어떤 날은 말랐어.',
-          viz:{type:'check', rows:[{t:'원인과 결과가 뒤바뀐 문장', ok:false}]} },
-        { t:'2단계 · 지문에 없는 결정', d:'셋째 문장은 “가장 좋은 방법”이라고 단정해. 글은 아직 정하지 않았다고 끝나.',
-          viz:{type:'check', rows:[{t:'글에 없는 판단을 넣음', ok:false}]} },
-        { t:'3단계 · 세 요소가 다 있는가', d:'규칙·까닭·다음 행동이 모두 담긴 문장이 좋은 요약이야.',
-          viz:{type:'flow', nodes:['규칙','지켜지지 않은 까닭','다음 행동']} }
-      ]
-    },
-
-    /* ---------- 문해력 3 : 질문 만들기 ---------- */
-    {
-      id:'g56-lit-3', axis:'lit', type:'open', kind:'질문 만들기',
-      title:'더 알고 싶은 질문',
-      prompt:'이 글을 읽고, 글만으로는 알 수 없는 것을 질문 한 가지로 만들어 봐. “만약”, “왜”, “어떻게”로 시작해도 좋아.',
-      guides:['자동 급수 화분은 물을 얼마나 오래 저장할 수 있을까?','휴업일이 길어지면 텃밭은 어떻게 될까?'],
-      min:10, placeholder:'예: 자동 급수 화분은 물을 얼마나 오래 저장할 수 있을까?'
-    },
-
-    /* ---------- 사고력 1 : 반례 ---------- */
-    {
-      id:'g56-think-1', axis:'think', type:'choice', kind:'반례 찾기',
-      title:'다희의 주장은 맞을까?',
-      story:'우리 반은 3주 동안 “쉬는 시간에는 복도에서 뛰지 않는다”는 규칙을 지켰다.\n그동안 복도에서 다친 사람은 한 명도 없었다.\n그래서 다희는 “이 규칙만 잘 지키면 누구도 다치지 않아”라고 말했다.',
-      prompt:'다희의 주장이 틀렸다는 것을 보여 주는 경우(반례)는?',
-      options:[
-        {t:'규칙을 지킨 날에도 급식실 문턱에 걸려 넘어져 다친 친구가 있었다.'},
-        {t:'규칙을 어긴 날에도 다친 사람이 없었다.'},
-        {t:'3주 동안 복도에서 뛴 사람이 없었다.'},
-        {t:'다른 반도 같은 규칙을 만들었다.'}
-      ],
-      answer:0,
-      reason:{ prompt:'그 경우가 왜 반례가 될까? 까닭을 골라 봐.',
-        options:[
-          {t:'규칙을 지켰는데도 다친 경우가 있으면, 규칙만으로는 다치지 않는다고 말할 수 없기 때문'},
-          {t:'규칙을 어겨도 안 다쳤기 때문'},
-          {t:'3주는 너무 짧은 기간이기 때문'}
-        ], answer:0 },
-      hint:'“규칙을 지키면 반드시 안 다친다”를 무너뜨리려면, 규칙을 지켰는데도 다친 경우가 필요해. 규칙을 어긴 경우는 다른 이야기야.',
-      explain:[
-        { t:'1단계 · 주장을 정확히 쓰기', d:'다희의 주장은 “규칙을 지키면 → 다치지 않는다”야. 이건 “지키면 충분하다”는 뜻이야.',
-          viz:{type:'flow', nodes:['규칙을 지킴','→','다치지 않음']} },
-        { t:'2단계 · 한 번만 어긋나도 무너짐', d:'규칙을 지켰는데 다친 경우가 한 번이라도 있으면 “지키면 충분하다”는 말은 성립하지 않아.',
-          viz:{type:'check', rows:[{t:'규칙을 지켰는데 다침 → 반례 성립', ok:true},{t:'규칙을 어겼는데 안 다침 → 다른 주장에 대한 반례', ok:false}]} },
-        { t:'3단계 · 그래서 남는 것', d:'규칙은 여전히 도움이 될 수 있어. 다만 “그것만으로 충분하다”고 말할 수는 없지.',
-          viz:{type:'flow', nodes:['규칙은 도움','하지만 충분하진 않음','다른 까닭도 살펴야']} }
-      ]
-    },
-
-    /* ---------- 사고력 2 : 관점 바꾸기 ---------- */
-    {
-      id:'g56-think-2', axis:'think', type:'choice', kind:'관점 바꾸기',
-      title:'신호등 앞의 세 사람',
-      story:'학교 앞 큰길에는 신호등이 있다. 아이들이 건너는 시간은 18초이고, 길은 4차선이라 어른 걸음으로도 겨우 건넌다. 등교 시간에는 차가 길게 늘어선다.',
-      cards:[
-        {n:'3학년 하늘', t:'“18초는 너무 짧아서 항상 뛰어요.”'},
-        {n:'무릎이 아픈 어르신', t:'“천천히 걸으면 절반도 못 건너요.”'},
-        {n:'출근길 운전자', t:'“신호가 길어지면 회사에 늦어요.”'}
-      ],
-      prompt:'세 사람의 사정을 모두 살피면서 문제를 줄이는 방법은?',
-      options:[
-        {t:'신호 시간을 40초로 늘린다.'},
-        {t:'차가 멈춘 뒤 사람이 다 건너면 다음 차가 출발하는 “보행자 우선 신호”로 바꾼다.'},
-        {t:'신호 시간을 10초로 줄인다.'},
-        {t:'횡단보도를 없애고 지하도만 만든다.'}
-      ],
-      answer:1,
-      hint:'한쪽만 만족시키는 답을 지워 봐. 40초는 운전자를, 10초는 보행자를 불편하게 해. “필요한 만큼만” 멈추는 방법은 없을까?',
-      explain:[
-        { t:'1단계 · 각 선택의 손해', d:'40초는 차가 오래 멈추고, 10초는 아이와 어르신이 위험해. 지하도는 돈과 시간이 많이 들어.',
-          viz:{type:'check', rows:[{t:'40초 → 운전자 손해', ok:false},{t:'10초 → 보행자 위험', ok:false},{t:'지하도 → 비용·시간 큼', ok:false}]} },
-        { t:'2단계 · 겹치는 부분 찾기', d:'세 사람 모두 “필요한 시간만” 기다리면 손해가 줄어. 보행자가 다 건넜는지 보고 넘겨 주면 그래.',
-          viz:{type:'flow', nodes:['필요한 만큼만 멈춤','보행자 안전','차 대기 최소']} },
-        { t:'3단계 · 절충안의 조건', d:'좋은 절충안은 한 사람의 손해를 없애지는 못해도, 가장 약한 사람의 위험을 먼저 줄여.',
-          viz:{type:'check', rows:[{t:'가장 위험한 사람부터 살핌', ok:true}]} }
-      ]
-    },
-
-    /* ---------- 사고력 3 : 시간 배분 슬라이더 ---------- */
-    {
-      id:'g56-think-3', axis:'think', type:'booth', kind:'수치 조절 시뮬레이터',
-      title:'캠페인 부스 90분 나누기',
-      prompt:'부스를 90분 운영해. 준비와 정리는 <b>10분</b>이 꼭 필요해. 남은 80분을 세 활동에 나눠 봐. (5분 단위)',
-      total:80, prep:10, step:5,
-      acts:[
-        {k:'quiz',  n:'분리배출 퀴즈', min:20, max:25, def:20, color:'#2E7D5B'},
-        {k:'poster',n:'포스터 만들기', min:20, max:60, def:20, color:'#4B5FB0'},
-        {k:'promo', n:'캠페인 홍보',   min:30, max:60, def:30, color:'#C0662A'}
-      ],
-      hint:'합이 정확히 80분이 되어야 해. 지금 몇 분이 남았는지, 어떤 활동이 최소 시간에 걸려 있는지 확인해 봐.',
-      explain:[
-        { t:'1단계 · 쓸 수 있는 시간', d:'90분에서 준비·정리 10분을 빼면 80분만 나눌 수 있어.',
-          viz:{type:'bar', cap:90, unit:'분', rows:[{label:'준비·정리', v:10},{label:'나눌 시간', v:80}]} },
-        { t:'2단계 · 최소 시간부터 채우기', d:'퀴즈 20 + 포스터 20 + 홍보 30 = 70분. 아직 10분이 남아.',
-          viz:{type:'bar', cap:80, unit:'분', rows:[{label:'퀴즈', v:20},{label:'포스터', v:20},{label:'홍보', v:30}]} },
-        { t:'3단계 · 남은 10분의 선택', d:'남은 10분을 어디에 넣느냐가 캠페인의 목표를 바꿔. 퀴즈는 25분을 넘기면 집중이 떨어져.',
-          viz:{type:'check', rows:[{t:'퀴즈 25 + 포스터 25 + 홍보 30 = 80', ok:true},{t:'홍보에 10분 더 → 40분', ok:true},{t:'퀴즈 30분 → 집중력 기준 초과', ok:false}]} }
-      ]
-    },
-
-    /* ---------- 문제해결력 1 : 동선 최적화 ---------- */
-    {
-      id:'g56-solve-1', axis:'solve', type:'park', kind:'조건 최적화',
-      title:'놀이공원 4시간 동선',
-      story:'11시에 입장해서 15시에 나와야 해. 점심은 30분, 기구 사이 이동은 1분 안이라 계산에서 뺐어.\n키가 145cm라 모든 기구를 탈 수 있어. 괄호 안은 (탑승 시간 + 대기 시간)이야.',
-      prompt:'오늘 목표는 <b>기구 6개 이상</b>. 점심까지 챙기면서 15시 안에 끝나려면 어떻게 골라야 할까? (7개를 다 타면 시간이 넘쳐)',
-      limit:240, lunch:30, minRides:6,
-      rides:[
-        {k:'carousel', n:'회전목마', m:20},
-        {k:'bumper',   n:'범퍼카',   m:30},
-        {k:'ferris',   n:'관람차',   m:30},
-        {k:'ghost',    n:'유령의집', m:30},
-        {k:'tower',    n:'스릴타워', m:40},
-        {k:'water',    n:'물놀이',   m:50},
-        {k:'coaster',  n:'롤러코스터', m:60}
-      ],
-      hint:'7개를 다 타면 기구만 260분, 점심까지 290분이야. 240분 안에 들어오려면 한 개를 빼야 하는데, 얼마짜리를 빼야 할까?',
-      explain:[
-        { t:'1단계 · 쓸 수 있는 시간', d:'11시부터 15시까지 240분. 점심 30분을 빼면 기구에 쓸 수 있는 시간은 210분이야.',
-          viz:{type:'bar', cap:240, unit:'분', rows:[{label:'전체', v:240},{label:'점심', v:30},{label:'기구', v:210}]} },
-        { t:'2단계 · 일곱 개를 다 타면?', d:'20+30+30+30+40+50+60 = 260분. 점심 30분까지 더하면 290분이라 50분이 넘쳐.',
-          viz:{type:'bar', cap:290, unit:'분', rows:[{label:'기구 7개', v:260},{label:'점심', v:30},{label:'한도', v:240}]} },
-        { t:'3단계 · 무엇을 빼야 하나', d:'260에서 50분 이상을 빼야 기구 시간이 210분 이하가 돼. 물놀이(50)나 롤러코스터(60)를 빼는 두 가지 방법이 있어.',
-          viz:{type:'check', rows:[{t:'물놀이(50) 빼기 → 210분, 딱 맞음', ok:true},{t:'롤러코스터(60) 빼기 → 200분, 여유 있음', ok:true},{t:'스릴타워(40) 빼기 → 220분, 넘침', ok:false}]} }
-      ]
-    },
-
-    /* ---------- 문제해결력 2 : 재계획 ---------- */
-    {
-      id:'g56-solve-2', axis:'solve', type:'choice', kind:'다시 계획하기',
-      title:'소나기가 온다',
-      story:'오후 2시에 소나기 예보가 나왔다. 실외 기구인 물놀이와 롤러코스터는 운행을 멈춘다.\n지금까지 회전목마·범퍼카·관람차·유령의집 네 개를 탔고, 점심도 먹었다.\n15시까지 남은 시간은 90분이고, 오늘 목표는 기구 6개 이상이다. 실내 기구는 스릴타워(40분)와, 오늘 새로 문을 연 회전컵(25분)이 남아 있다.',
-      prompt:'가장 알맞은 선택은?',
-      options:[
-        {t:'물놀이가 다시 열리기를 15시까지 기다린다.'},
-        {t:'스릴타워와 회전컵을 차례로 타서 6개를 채운다.'},
-        {t:'롤러코스터 줄에 서서 기다려 본다.'},
-        {t:'4개로 만족하고 바로 집에 간다.'}
-      ],
-      answer:1,
-      hint:'남은 시간 90분, 목표까지 2개. 남은 실내 기구의 시간을 더해 보고, 운행이 멈춘 기구를 기다리는 시간도 함께 계산해 봐.',
-      explain:[
-        { t:'1단계 · 목표까지 남은 개수', d:'목표 6개 중 4개를 탔으니 2개가 필요해.',
-          viz:{type:'flow', nodes:['4개 탑승','2개 필요','남은 시간 90분']} },
-        { t:'2단계 · 가능한 조합 계산', d:'스릴타워 40 + 회전컵 25 = 65분. 90분 안에 들어와.',
-          viz:{type:'bar', cap:90, unit:'분', rows:[{label:'스릴타워', v:40},{label:'회전컵', v:25},{label:'여유', v:25}]} },
-        { t:'3단계 · 기다리는 선택은?', d:'운행이 멈춘 기구를 기다리면 시간이 사라지고 목표를 못 채울 수 있어. 조건이 바뀌면 “지킬 수 있는 목표”로 다시 짜는 게 문제해결이야.',
-          viz:{type:'check', rows:[{t:'실내 2개 = 65분 → 목표 달성', ok:true},{t:'실외 대기 = 시간 소모', ok:false}]} }
-      ]
-    }
-    ]
+    intro:'자료와 조건을 함께 읽고 주장의 근거와 반례까지 따져요. 시간·동선 시뮬레이터로 계획을 세워요. 한 번에 30문항.',
+    estMin:35,
+    items:[]
   }
 };
+
+
+/* ============================================================
+   v4 · 전용 장면 일러스트 엔진 (100% 자체 SVG 창작, 외부 이미지 0개)
+   renderSceneSVG(sceneId, params) — 24가지 테마 장면 + 수·도형·표·그래프·달력
+   모든 그림은 이 파일 안의 도형만으로 그립니다.
+   ============================================================ */
+
+var SCENES = {
+  classroom: { name:'교실',      desc:'칠판과 책상이 있는 교실' },
+  library:   { name:'도서관',    desc:'책이 가득한 서가' },
+  market:    { name:'시장',      desc:'과일과 채소를 파는 시장' },
+  park:      { name:'공원',      desc:'나무와 벤치가 있는 공원' },
+  kitchen:   { name:'부엌',      desc:'냄비와 창문이 있는 부엌' },
+  lab:       { name:'과학실',    desc:'플라스크와 실험대' },
+  space:     { name:'우주',      desc:'별과 행성, 로켓' },
+  history:   { name:'역사 마을', desc:'기와집과 탑이 있는 옛 마을' },
+  safety:    { name:'횡단보도',  desc:'신호등과 횡단보도' },
+  weather:   { name:'비 오는 날',desc:'구름과 빗방울, 우산' },
+  forest:    { name:'숲',        desc:'나무와 숲길' },
+  river:     { name:'강가',      desc:'다리와 물결, 물고기' },
+  bus:       { name:'버스 정류장',desc:'버스와 정류장' },
+  health:    { name:'병원',      desc:'병원 건물과 건강 표시' },
+  recycle:   { name:'분리배출',  desc:'색깔 배출함과 병' },
+  farm:      { name:'농장',      desc:'헛간과 밭이랑' },
+  sea:       { name:'바다',      desc:'파도와 배, 등대' },
+  playground:{ name:'운동장',    desc:'미끄럼틀과 그네' },
+  numberline:{ name:'수직선',    desc:'수를 나타낸 수직선' },
+  shapes:    { name:'도형',      desc:'도형 조각' },
+  table:     { name:'자료 표',   desc:'자료를 정리한 표' },
+  graph:     { name:'막대그래프',desc:'수를 막대로 비교한 그래프' },
+  calendar:  { name:'달력',      desc:'날짜가 적힌 달력' },
+  map:       { name:'지도',      desc:'길과 장소를 그린 지도' },
+  stationery:{ name:'문구',      desc:'연필과 공책, 자' }
+};
+
+var SCENE_BG = {
+  classroom:['#EAF2FF','#FBFDFF'], library:['#FFF2DF','#FFFAF1'], market:['#FFF0E4','#FFF9F3'],
+  park:['#DFF3FF','#F4FCFF'], kitchen:['#FFF3E6','#FFFBF6'], lab:['#E8F6F4','#F7FEFD'],
+  space:['#1B2450','#33406F'], history:['#FFF4DE','#FFFBF1'], safety:['#E6F0FF','#F9FCFF'],
+  weather:['#DDE8F4','#F3F8FD'], forest:['#E4F5E7','#F7FDF7'], river:['#E1F4FB','#F5FCFF'],
+  bus:['#E8F0FF','#FBFDFF'], health:['#EDF6FF','#FBFDFF'], recycle:['#EAF7EC','#FAFEFB'],
+  farm:['#E7F6DC','#FBFEF6'], sea:['#DDF1FA','#F4FCFF'], playground:['#E3F3FF','#F9FDFF'],
+  numberline:['#FBF6EA','#FFFDF8'], shapes:['#F3EEFF','#FCFAFF'], table:['#F2F7EE','#FCFEFA'],
+  graph:['#FDF3E8','#FFFCF8'], calendar:['#FFF1F1','#FFFBFB'], map:['#EFF7E9','#FBFEF7'],
+  stationery:['#FFF6E6','#FFFCF6']
+};
+
+/* ---- 작은 도형 도우미 ---- */
+function svSun(x, y, r, c){
+  var s = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (c || '#F6C453') + '"/>';
+  for(var i=0;i<8;i++){
+    var a = i * Math.PI / 4, s1 = Math.sin(a), c1 = Math.cos(a);
+    s += '<line x1="' + (x + c1 * (r + 4)).toFixed(1) + '" y1="' + (y + s1 * (r + 4)).toFixed(1) + '" x2="' +
+         (x + c1 * (r + 10)).toFixed(1) + '" y2="' + (y + s1 * (r + 10)).toFixed(1) + '" stroke="' + (c || '#F6C453') + '" stroke-width="2.4" stroke-linecap="round"/>';
+  }
+  return s;
+}
+function svCloud(x, y, s, c, op){
+  c = c || '#FFFFFF'; op = (op === undefined ? 1 : op);
+  return '<g fill="' + c + '" opacity="' + op + '">' +
+    '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (26 * s) + '" ry="' + (13 * s) + '"/>' +
+    '<circle cx="' + (x - 15 * s) + '" cy="' + (y - 7 * s) + '" r="' + (11 * s) + '"/>' +
+    '<circle cx="' + (x + 10 * s) + '" cy="' + (y - 10 * s) + '" r="' + (13 * s) + '"/>' +
+    '</g>';
+}
+function svTree(x, y, s, leaf, trunk){
+  leaf = leaf || '#5FA872'; trunk = trunk || '#9A6B42';
+  return '<g>' +
+    '<rect x="' + (x - 3.5 * s) + '" y="' + (y - 6 * s) + '" width="' + (7 * s) + '" height="' + (20 * s) + '" rx="' + (3 * s) + '" fill="' + trunk + '"/>' +
+    '<circle cx="' + x + '" cy="' + (y - 16 * s) + '" r="' + (15 * s) + '" fill="' + leaf + '"/>' +
+    '<circle cx="' + (x - 11 * s) + '" cy="' + (y - 8 * s) + '" r="' + (11 * s) + '" fill="' + leaf + '" opacity=".92"/>' +
+    '<circle cx="' + (x + 11 * s) + '" cy="' + (y - 9 * s) + '" r="' + (12 * s) + '" fill="' + leaf + '" opacity=".88"/>' +
+    '</g>';
+}
+function svPerson(x, y, s, shirt, skin, hair){
+  shirt = shirt || '#4B5FB0'; skin = skin || '#F6D3AE'; hair = hair || '#3A2E28';
+  return '<g>' +
+    '<circle cx="' + x + '" cy="' + (y - 34 * s) + '" r="' + (9 * s) + '" fill="' + skin + '"/>' +
+    '<path d="M' + (x - 9 * s) + ' ' + (y - 40 * s) + 'a' + (9 * s) + ' ' + (9 * s) + ' 0 0 1 ' + (18 * s) + ' 0z" fill="' + hair + '"/>' +
+    '<rect x="' + (x - 9 * s) + '" y="' + (y - 26 * s) + '" width="' + (18 * s) + '" height="' + (21 * s) + '" rx="' + (7 * s) + '" fill="' + shirt + '"/>' +
+    '<line x1="' + (x - 8 * s) + '" y1="' + (y - 2 * s) + '" x2="' + (x - 7 * s) + '" y2="' + (y + 8 * s) + '" stroke="#5B4B3A" stroke-width="' + (3.4 * s) + '" stroke-linecap="round"/>' +
+    '<line x1="' + (x + 8 * s) + '" y1="' + (y - 2 * s) + '" x2="' + (x + 7 * s) + '" y2="' + (y + 8 * s) + '" stroke="#5B4B3A" stroke-width="' + (3.4 * s) + '" stroke-linecap="round"/>' +
+    '</g>';
+}
+function svBook(x, y, w, h, c){
+  return '<g><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2" fill="' + c + '"/>' +
+    '<rect x="' + (x + 3) + '" y="' + (y + 3) + '" width="' + Math.max(2, w - 6) + '" height="' + Math.max(2, h - 6) + '" rx="1.5" fill="#FFFDF7" opacity=".55"/></g>';
+}
+function svStar(x, y, r, c){
+  var pts = [], i;
+  for(i=0;i<10;i++){
+    var a = -Math.PI / 2 + i * Math.PI / 5, rr = (i % 2 ? r * 0.45 : r);
+    pts.push((x + Math.cos(a) * rr).toFixed(1) + ',' + (y + Math.sin(a) * rr).toFixed(1));
+  }
+  return '<polygon points="' + pts.join(' ') + '" fill="' + (c || '#FFE08A') + '"/>';
+}
+function svWave(y, c, op){
+  return '<path d="M0 ' + y + ' q25 -9 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="' + (c || '#7FC4DE') + '" stroke-width="4" stroke-linecap="round" opacity="' + (op === undefined ? 1 : op) + '"/>';
+}
+function svHouse(x, y, s, wall, roof){
+  wall = wall || '#F7E7CB'; roof = roof || '#C0662A';
+  return '<g><rect x="' + (x - 22 * s) + '" y="' + (y - 20 * s) + '" width="' + (44 * s) + '" height="' + (26 * s) + '" rx="2" fill="' + wall + '"/>' +
+    '<path d="M' + (x - 29 * s) + ' ' + (y - 18 * s) + ' L' + x + ' ' + (y - 40 * s) + ' L' + (x + 29 * s) + ' ' + (y - 18 * s) + ' Z" fill="' + roof + '"/>' +
+    '<rect x="' + (x - 5 * s) + '" y="' + (y - 8 * s) + '" width="' + (10 * s) + '" height="' + (14 * s) + '" fill="#8A6A4A"/></g>';
+}
+
+/* ---- 24가지 장면 ---- */
+var SCENE_DRAW = {
+  classroom: function(){
+    var s = '<rect x="0" y="132" width="400" height="58" fill="#E7D6B9"/>';
+    s += '<rect x="26" y="24" width="238" height="86" rx="6" fill="#2E7D5B"/>';
+    s += '<rect x="34" y="31" width="222" height="72" rx="3" fill="#3C8F6A"/>';
+    s += '<g stroke="#EAF6EE" stroke-width="3" stroke-linecap="round" opacity=".9">';
+    s += '<line x1="52" y1="48" x2="150" y2="48"/><line x1="52" y1="62" x2="198" y2="62"/><line x1="52" y1="76" x2="168" y2="76"/><line x1="52" y1="90" x2="120" y2="90"/></g>';
+    s += '<rect x="286" y="30" width="86" height="62" rx="5" fill="#BFD9F2"/>';
+    s += '<line x1="329" y1="30" x2="329" y2="92" stroke="#F6FAFF" stroke-width="4"/><line x1="286" y1="61" x2="372" y2="61" stroke="#F6FAFF" stroke-width="4"/>';
+    s += '<g><rect x="62" y="118" width="72" height="8" rx="3" fill="#B98A5E"/><rect x="70" y="126" width="7" height="20" fill="#A5754C"/><rect x="120" y="126" width="7" height="20" fill="#A5754C"/></g>';
+    s += svBook(82, 106, 14, 12, '#C0662A') + svBook(100, 108, 12, 10, '#4B5FB0');
+    s += '<g><rect x="186" y="120" width="66" height="8" rx="3" fill="#B98A5E"/><rect x="193" y="128" width="7" height="18" fill="#A5754C"/><rect x="238" y="128" width="7" height="18" fill="#A5754C"/></g>';
+    s += svPerson(304, 132, 0.9, '#4B5FB0');
+    return s;
+  },
+  library: function(){
+    var s = '<rect x="0" y="128" width="400" height="62" fill="#E9D7BC"/>';
+    s += '<rect x="18" y="18" width="250" height="112" rx="5" fill="#C79A66"/>';
+    var cols = ['#C0662A','#4B5FB0','#2E7D5B','#B8882E','#8A6AB0','#3C8C86'];
+    for(var row=0; row<3; row++){
+      s += '<rect x="26" y="' + (26 + row * 34) + '" width="234" height="4" fill="#A87C4C"/>';
+      for(var i=0;i<11;i++){
+        var c = cols[(i + row) % cols.length];
+        s += svBook(28 + i * 21, 26 + row * 34 - 24 + (i % 3), 17, 22 - (i % 3), c);
+      }
+    }
+    s += '<rect x="286" y="86" width="92" height="42" rx="6" fill="#F0DFC2"/>';
+    s += svBook(296, 92, 30, 9, '#2E7D5B') + svBook(296, 104, 38, 8, '#C0662A');
+    s += '<circle cx="332" cy="66" r="18" fill="#F6C453"/><circle cx="332" cy="66" r="10" fill="#FFF3CE"/>';
+    s += svPerson(356, 128, 0.85, '#C0662A');
+    return s;
+  },
+  market: function(){
+    var s = '<rect x="0" y="130" width="400" height="60" fill="#E7D3B5"/>';
+    s += '<rect x="18" y="66" width="150" height="66" rx="4" fill="#EEDCC0"/>';
+    for(var i=0;i<5;i++){ s += '<rect x="' + (18 + i * 30) + '" y="52" width="30" height="18" fill="' + (i % 2 ? '#E8735C' : '#FBF4E8') + '"/>'; }
+    s += '<rect x="28" y="72" width="130" height="6" fill="#C79A66"/>';
+    s += '<circle cx="52" cy="102" r="11" fill="#E8735C"/><circle cx="78" cy="102" r="11" fill="#F2B33D"/><circle cx="104" cy="102" r="11" fill="#7FB069"/><circle cx="130" cy="102" r="11" fill="#D96A4C"/>';
+    s += '<rect x="196" y="76" width="120" height="54" rx="4" fill="#EEDCC0"/>';
+    for(var j=0;j<4;j++){ s += '<rect x="' + (196 + j * 30) + '" y="62" width="30" height="18" fill="' + (j % 2 ? '#7FA8D9' : '#FBF4E8') + '"/>'; }
+    s += '<rect x="206" y="80" width="100" height="6" fill="#C79A66"/>';
+    s += '<rect x="210" y="94" width="16" height="26" rx="5" fill="#7FB069"/><rect x="232" y="94" width="16" height="26" rx="5" fill="#F2B33D"/><rect x="254" y="94" width="16" height="26" rx="5" fill="#E8735C"/>';
+    s += svPerson(340, 132, 1, '#4B5FB0');
+    s += '<g><rect x="330" y="112" width="26" height="16" rx="3" fill="#D9B47C"/><path d="M336 112v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#B08A55" stroke-width="2.4"/></g>';
+    return s;
+  },
+  park: function(){
+    var s = '<rect x="0" y="126" width="400" height="64" fill="#BFE0A8"/>';
+    s += '<path d="M0 126 q100 -18 200 0 t200 0 v64 H0z" fill="#B2D998"/>';
+    s += svSun(348, 34, 16);
+    s += svCloud(84, 36, 1) + svCloud(230, 26, .75);
+    s += svTree(54, 128, 1.1) + svTree(120, 122, .8, '#6FB07C') + svTree(316, 126, .95, '#5FA872');
+    s += '<g><rect x="170" y="112" width="64" height="7" rx="3" fill="#B98A5E"/><rect x="176" y="119" width="6" height="12" fill="#A5754C"/><rect x="222" y="119" width="6" height="12" fill="#A5754C"/><rect x="170" y="100" width="6" height="14" fill="#B98A5E"/></g>';
+    s += '<path d="M196 40 l16 10 -16 10z" fill="#E8735C"/><path d="M196 40 q-22 6 -30 24" fill="none" stroke="#8A6A4A" stroke-width="2"/>';
+    s += '<circle cx="262" cy="142" r="7" fill="#F2B33D"/>';
+    return s;
+  },
+  kitchen: function(){
+    var s = '<rect x="0" y="134" width="400" height="56" fill="#E7D3B5"/>';
+    s += '<rect x="20" y="92" width="250" height="42" rx="5" fill="#D9B47C"/>';
+    s += '<rect x="20" y="88" width="250" height="8" rx="3" fill="#C79A66"/>';
+    s += '<rect x="58" y="60" width="70" height="34" rx="6" fill="#9FB2B8"/><rect x="52" y="56" width="82" height="8" rx="3" fill="#7C9097"/>';
+    s += '<path d="M79 48 q6 -12 0 -20 M104 48 q6 -12 0 -20" fill="none" stroke="#C3D3D7" stroke-width="3.4" stroke-linecap="round"/>';
+    s += '<ellipse cx="200" cy="100" rx="26" ry="8" fill="#E8735C"/><path d="M182 100 q18 -22 36 0" fill="#D96A4C"/>';
+    s += '<circle cx="258" cy="104" r="9" fill="#7FB069"/><circle cx="276" cy="106" r="7" fill="#F2B33D"/>';
+    s += '<rect x="300" y="22" width="84" height="74" rx="4" fill="#BFD9F2"/>';
+    s += '<line x1="342" y1="22" x2="342" y2="96" stroke="#F6FAFF" stroke-width="4"/><line x1="300" y1="59" x2="384" y2="59" stroke="#F6FAFF" stroke-width="4"/>';
+    s += svPerson(376, 138, .85, '#2E7D5B');
+    return s;
+  },
+  lab: function(){
+    var s = '<rect x="0" y="130" width="400" height="60" fill="#DCEBE3"/>';
+    s += '<rect x="30" y="96" width="300" height="12" rx="3" fill="#B7C9BE"/><rect x="44" y="108" width="8" height="24" fill="#A3B7AC"/><rect x="308" y="108" width="8" height="24" fill="#A3B7AC"/>';
+    s += '<path d="M92 96 V62 h26 v34z" fill="#D8ECF7" stroke="#8FB3C7" stroke-width="2"/><path d="M92 78 h26 v18z" fill="#7FB3D9"/>';
+    s += '<path d="M150 96 V50 h10 v16 l24 30z" fill="#E6F4EC" stroke="#8FB3C7" stroke-width="2"/><path d="M160 68 l18 28h-30z" fill="#5FA872"/>';
+    s += '<circle cx="214" cy="78" r="18" fill="#D8ECF7" stroke="#8FB3C7" stroke-width="2"/><path d="M196 82 q18 12 36 0 v14h-36z" fill="#8A6AB0"/>';
+    s += '<circle cx="262" cy="42" r="5" fill="#F2B33D"/><circle cx="278" cy="30" r="3.5" fill="#E8735C"/><circle cx="248" cy="24" r="3" fill="#7FB3D9"/>';
+    s += '<rect x="310" y="72" width="46" height="24" rx="4" fill="#FFF6E2" stroke="#C79A66" stroke-width="2"/><circle cx="333" cy="84" r="6" fill="#F6C453"/>';
+    return s;
+  },
+  space: function(){
+    var s = '<circle cx="330" cy="42" r="26" fill="#E8C07A"/><ellipse cx="330" cy="42" rx="40" ry="10" fill="none" stroke="#F2DDB2" stroke-width="3" opacity=".8"/>';
+    s += svStar(40, 26, 6) + svStar(96, 54, 4) + svStar(180, 20, 5) + svStar(268, 70, 3.5) + svStar(372, 100, 4) + svStar(232, 38, 3);
+    s += '<circle cx="52" cy="108" r="20" fill="#6F8FD9"/><circle cx="44" cy="102" r="5" fill="#9DB6EC" opacity=".8"/>';
+    s += '<g transform="translate(150 94) rotate(-18)">';
+    s += '<path d="M0 0 q16 -14 32 0 l-4 44 q-12 8 -24 0z" fill="#F4F0E6"/>';
+    s += '<circle cx="16" cy="14" r="7" fill="#7FB3D9" stroke="#DDEAF5" stroke-width="2"/>';
+    s += '<path d="M-8 34 l-14 20 16 -6z" fill="#E8735C"/><path d="M40 34 l14 20 -16 -6z" fill="#E8735C"/>';
+    s += '<path d="M11 46 q5 22 5 22 q0 0 5 -22z" fill="#F2B33D"/>';
+    s += '</g>';
+    s += '<path d="M0 150 q60 -14 120 0 t120 0 t120 0 t120 0 v40 H0z" fill="#2C3866" opacity=".55"/>';
+    s += svStar(298, 152, 3, '#FFF3CE');
+    return s;
+  },
+  history: function(){
+    var s = '<rect x="0" y="128" width="400" height="62" fill="#DCE8B8"/>';
+    s += '<path d="M0 128 q80 -24 160 -6 t240 0 v62 H0z" fill="#CBDDA8"/>';
+    s += '<g><rect x="42" y="76" width="120" height="52" fill="#F3E3C4"/>';
+    s += '<path d="M26 76 L102 44 L178 76z" fill="#8A5A3B"/>';
+    s += '<path d="M46 76 q28 -22 56 0z" fill="#6E4630"/>';
+    s += '<rect x="86" y="96" width="24" height="32" fill="#8A6A4A"/><rect x="56" y="92" width="20" height="16" fill="#C9A06A"/><rect x="128" y="92" width="20" height="16" fill="#C9A06A"/></g>';
+    s += '<g><rect x="240" y="60" width="52" height="10" fill="#8A6A4A"/><rect x="250" y="70" width="32" height="52" fill="#C9A06A"/><rect x="244" y="122" width="44" height="8" fill="#A5754C"/></g>';
+    s += '<g><rect x="312" y="86" width="66" height="42" fill="#F3E3C4"/><path d="M302 86 L345 62 L388 86z" fill="#8A5A3B"/><rect x="336" y="100" width="18" height="28" fill="#8A6A4A"/></g>';
+    s += svTree(206, 128, .8, '#7FA86A', '#8A6A4A');
+    s += '<circle cx="364" cy="32" r="13" fill="#F2B33D"/>';
+    return s;
+  },
+  safety: function(){
+    var s = '<rect x="0" y="118" width="400" height="72" fill="#8E99A6"/>';
+    s += '<rect x="0" y="66" width="240" height="54" fill="#B9C6D4"/><rect x="240" y="66" width="160" height="54" fill="#C9D5E1"/>';
+    for(var i=0;i<6;i++){ s += '<rect x="' + (28 + i * 34) + '" y="104" width="24" height="42" fill="#FBFDFF"/>'; }
+    s += '<g><rect x="292" y="30" width="20" height="74" rx="6" fill="#5B6B7A"/><rect x="272" y="18" width="60" height="34" rx="8" fill="#3A4A58"/>';
+    s += '<circle cx="286" cy="30" r="6" fill="#E8735C"/><circle cx="302" cy="30" r="6" fill="#F2B33D"/><circle cx="318" cy="30" r="6" fill="#7FB069"/></g>';
+    s += svPerson(78, 118, .95, '#4B5FB0');
+    s += '<rect x="330" y="104" width="60" height="28" rx="8" fill="#E8735C"/><circle cx="344" cy="134" r="8" fill="#3A4A58"/><circle cx="378" cy="134" r="8" fill="#3A4A58"/><rect x="342" y="96" width="34" height="12" rx="4" fill="#D96A4C"/>';
+    return s;
+  },
+  weather: function(){
+    var s = '<rect x="0" y="132" width="400" height="58" fill="#C8D6C0"/>';
+    s += svCloud(96, 42, 1.1, '#B9C7D6') + svCloud(210, 30, .9, '#AEBECD') + svCloud(306, 52, .8, '#C2CFDB');
+    for(var i=0;i<18;i++){
+      var x = 30 + (i * 47) % 356, y = 70 + (i * 31) % 70;
+      s += '<line x1="' + x + '" y1="' + y + '" x2="' + (x - 5) + '" y2="' + (y + 14) + '" stroke="#7FA8D9" stroke-width="3" stroke-linecap="round" opacity=".75"/>';
+    }
+    s += '<g><path d="M240 130 q0 -40 30 -40 q30 0 30 40z" fill="#E8735C"/><path d="M240 130 q0 -40 30 -40 q10 0 18 8 q-24 -2 -36 32z" fill="#F08A72"/><line x1="270" y1="130" x2="270" y2="158" stroke="#8A6A4A" stroke-width="3"/></g>';
+    s += '<ellipse cx="86" cy="150" rx="26" ry="7" fill="#8FB7D9" opacity=".65"/><ellipse cx="150" cy="142" rx="14" ry="4" fill="#8FB7D9" opacity=".55"/>';
+    s += svPerson(46, 130, .85, '#F2B33D');
+    return s;
+  },
+  forest: function(){
+    var s = '<rect x="0" y="126" width="400" height="64" fill="#AFD694"/>';
+    s += '<path d="M0 126 q100 -20 200 0 t200 0 v64 H0z" fill="#A0CB84"/>';
+    s += '<path d="M178 190 q0 -60 22 -70 q22 10 22 70z" fill="#E4D3AE"/>';
+    s += svTree(40, 128, 1.05) + svTree(104, 118, .75, '#6FB07C') + svTree(300, 126, 1.1) + svTree(356, 118, .8, '#6FB07C');
+    s += '<g><rect x="208" y="126" width="26" height="12" rx="4" fill="#E8735C"/><path d="M210 126 h22 v-6 h-22z" fill="#F4F0E6"/><circle cx="208" cy="128" r="1.6" fill="#FFF"/><circle cx="216" cy="128" r="1.6" fill="#FFF"/><circle cx="224" cy="128" r="1.6" fill="#FFF"/></g>';
+    s += '<circle cx="150" cy="144" r="5" fill="#F2B33D"/><circle cx="166" cy="150" r="3.6" fill="#8A6AB0"/>';
+    s += '<path d="M262 46 q10 -12 20 0 q-10 12 -20 0z" fill="#F2B33D"/><path d="M282 40 q8 -10 16 0 q-8 10 -16 0z" fill="#E8735C"/>';
+    return s;
+  },
+  river: function(){
+    var s = '<rect x="0" y="104" width="400" height="86" fill="#9FD4E8"/>';
+    s += svWave(120, '#7FC4DE', .8) + svWave(146, '#8FD0E5', .7) + svWave(170, '#7FC4DE', .6);
+    s += '<rect x="0" y="92" width="400" height="16" fill="#BFE0C0"/>';
+    s += '<path d="M96 92 q104 -34 208 0" fill="none" stroke="#B98A5E" stroke-width="8"/>';
+    s += '<line x1="120" y1="92" x2="120" y2="76" stroke="#A5754C" stroke-width="4"/><line x1="280" y1="92" x2="280" y2="76" stroke="#A5754C" stroke-width="4"/>';
+    s += '<path d="M150 74 q46 -18 92 0" fill="none" stroke="#A5754C" stroke-width="4"/>';
+    s += '<g><ellipse cx="236" cy="140" rx="12" ry="6" fill="#F2B33D"/><path d="M248 140 l8 -5 v10z" fill="#F2B33D"/><circle cx="231" cy="139" r="1.3" fill="#3A2E28"/></g>';
+    s += svTree(48, 100, .9, '#6FB07C') + svTree(340, 98, .85, '#5FA872');
+    s += '<path d="M60 100 q4 -18 0 -26 M74 100 q6 -14 2 -22" stroke="#7FA86A" stroke-width="3" fill="none" stroke-linecap="round"/>';
+    s += svSun(370, 30, 14);
+    return s;
+  },
+  bus: function(){
+    var s = '<rect x="0" y="120" width="400" height="70" fill="#9AA6B4"/>';
+    s += '<rect x="0" y="132" width="400" height="5" fill="#F4F0E6" opacity=".8"/>';
+    s += '<g><rect x="58" y="52" width="250" height="76" rx="12" fill="#4B5FB0"/>';
+    s += '<rect x="70" y="64" width="46" height="30" rx="4" fill="#CBE6F7"/><rect x="124" y="64" width="46" height="30" rx="4" fill="#CBE6F7"/><rect x="178" y="64" width="46" height="30" rx="4" fill="#CBE6F7"/><rect x="232" y="64" width="60" height="30" rx="4" fill="#CBE6F7"/>';
+    s += '<rect x="66" y="104" width="234" height="8" rx="3" fill="#3A4A96"/>';
+    s += '<circle cx="112" cy="134" r="12" fill="#2F3540"/><circle cx="112" cy="134" r="5" fill="#B9C6D4"/><circle cx="262" cy="134" r="12" fill="#2F3540"/><circle cx="262" cy="134" r="5" fill="#B9C6D4"/>';
+    s += '<rect x="306" y="98" width="6" height="28" fill="#8A949F"/><circle cx="309" cy="94" r="10" fill="#F2B33D"/><rect x="300" y="94" width="18" height="8" rx="3" fill="#4B5FB0"/></g>';
+    s += svPerson(36, 140, .9, '#C0662A');
+    s += svPerson(360, 140, .8, '#2E7D5B');
+    return s;
+  },
+  health: function(){
+    var s = '<rect x="0" y="128" width="400" height="62" fill="#DDE8D8"/>';
+    s += '<rect x="52" y="42" width="180" height="92" rx="6" fill="#F4F8FB"/>';
+    s += '<rect x="60" y="50" width="164" height="20" fill="#CFE2F0"/>';
+    s += '<g><rect x="122" y="58" width="40" height="12" fill="#E8735C"/><rect x="136" y="44" width="12" height="40" fill="#E8735C"/></g>';
+    s += '<rect x="84" y="92" width="30" height="42" fill="#CBE6F7"/><rect x="130" y="92" width="30" height="42" fill="#CBE6F7"/><rect x="176" y="92" width="30" height="42" fill="#CBE6F7"/>';
+    s += '<rect x="276" y="86" width="86" height="48" rx="6" fill="#FFF6E2"/>';
+    s += '<path d="M330 96 q-8 -10 -16 -2 q-8 8 16 22 q24 -14 16 -22 q-8 -8 -16 2z" fill="#E8735C"/>';
+    s += svPerson(270, 134, .9, '#4B5FB0');
+    return s;
+  },
+  recycle: function(){
+    var s = '<rect x="0" y="130" width="400" height="60" fill="#E4DCC9"/>';
+    var cols = [['#4B7FB0','#2E5F8F'],['#7FB069','#5C8F4A'],['#E8A33D','#C48424']];
+    for(var i=0;i<3;i++){
+      var x = 52 + i * 100;
+      s += '<rect x="' + x + '" y="64" width="76" height="70" rx="8" fill="' + cols[i][0] + '"/>';
+      s += '<rect x="' + (x - 4) + '" y="56" width="84" height="12" rx="4" fill="' + cols[i][1] + '"/>';
+      s += '<path d="M' + (x + 26) + ' 92 l10 18 h-20z" fill="#FFFDF6" opacity=".9"/>';
+      s += '<path d="M' + (x + 32) + ' 108 h8 v-6 h-8z" fill="#FFFDF6" opacity=".9"/>';
+    }
+    s += '<rect x="348" y="84" width="18" height="46" rx="6" fill="#BFE6D4" stroke="#7FB8A0" stroke-width="2"/><rect x="352" y="74" width="10" height="12" rx="3" fill="#8FBFAA"/>';
+    s += '<circle cx="30" cy="146" r="8" fill="#F2B33D"/><circle cx="44" cy="150" r="5" fill="#E8735C"/>';
+    return s;
+  },
+  farm: function(){
+    var s = '<rect x="0" y="122" width="400" height="68" fill="#BFE0A0"/>';
+    for(var i=0;i<5;i++){ s += '<path d="M0 ' + (132 + i * 11) + ' h400" stroke="#A8CE86" stroke-width="3" opacity=".7"/>'; }
+    s += '<g><rect x="46" y="66" width="120" height="56" fill="#D96A4C"/><path d="M38 66 L106 30 L174 66z" fill="#A6402B"/><rect x="86" y="86" width="34" height="36" fill="#F4E6CF"/><path d="M86 86 h34 v36 h-34z" fill="none" stroke="#B98A5E" stroke-width="2"/></g>';
+    s += svSun(340, 34, 15);
+    s += svCloud(250, 30, .8);
+    s += '<g><ellipse cx="250" cy="112" rx="14" ry="10" fill="#F4F0E6"/><circle cx="262" cy="102" r="7" fill="#F4F0E6"/><path d="M266 98 l7 3 -7 3z" fill="#F2B33D"/><circle cx="264" cy="100" r="1.3" fill="#3A2E28"/><path d="M244 112 l-6 6 M256 112 l6 6" stroke="#E8A33D" stroke-width="2.4"/></g>';
+    s += '<path d="M300 128 q6 -22 0 -34 M316 128 q6 -18 2 -30 M332 128 q6 -22 0 -34" stroke="#6FA45C" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    return s;
+  },
+  sea: function(){
+    var s = '<rect x="0" y="76" width="400" height="114" fill="#8FD0E5"/>';
+    s += '<rect x="0" y="0" width="400" height="76" fill="#DDF1FA"/>';
+    s += svSun(344, 34, 16);
+    s += svWave(100, '#6FBDD8', .9) + svWave(124, '#7FC4DE', .75) + svWave(152, '#6FBDD8', .6);
+    s += '<g><path d="M120 96 h100 l-14 22 h-72z" fill="#C0662A"/><rect x="164" y="46" width="5" height="50" fill="#8A6A4A"/><path d="M169 48 l40 34 h-40z" fill="#FBF4E8"/></g>';
+    s += '<g><rect x="300" y="52" width="26" height="44" rx="4" fill="#FBF4E8"/><rect x="300" y="52" width="26" height="10" fill="#E8735C"/><rect x="300" y="68" width="26" height="8" fill="#E8735C"/><circle cx="313" cy="42" r="8" fill="#F6C453"/><path d="M292 96 h42 v6 h-42z" fill="#B9C6D4"/></g>';
+    s += '<path d="M56 34 q6 -6 12 0 M76 26 q6 -6 12 0" fill="none" stroke="#8A949F" stroke-width="2.4" stroke-linecap="round"/>';
+    s += '<circle cx="238" cy="140" r="4" fill="#FFF3CE" opacity=".8"/>';
+    return s;
+  },
+  playground: function(){
+    var s = '<rect x="0" y="128" width="400" height="62" fill="#BFE0A8"/>';
+    s += svSun(52, 32, 14) + svCloud(300, 32, .9);
+    s += '<g><path d="M84 128 L120 62 L156 128" fill="none" stroke="#C0662A" stroke-width="8" stroke-linecap="round"/>';
+    s += '<path d="M104 96 q16 10 32 0 l-8 22 q-8 4 -16 0z" fill="#F2B33D"/>';
+    s += '<rect x="70" y="126" width="100" height="6" rx="3" fill="#A5754C"/></g>';
+    s += '<g><rect x="228" y="58" width="6" height="70" fill="#8A949F"/><rect x="308" y="58" width="6" height="70" fill="#8A949F"/><rect x="220" y="54" width="102" height="6" rx="3" fill="#8A949F"/>';
+    s += '<line x1="248" y1="62" x2="248" y2="112" stroke="#B98A5E" stroke-width="3"/><line x1="292" y1="62" x2="292" y2="112" stroke="#B98A5E" stroke-width="3"/><rect x="238" y="110" width="64" height="8" rx="3" fill="#C0662A"/></g>';
+    s += '<circle cx="196" cy="146" r="8" fill="#E8735C"/>';
+    s += svPerson(350, 132, .9, '#4B5FB0');
+    return s;
+  },
+  numberline: function(p){
+    p = p || {};
+    var min = (p.min === undefined ? 0 : p.min), max = (p.max === undefined ? 100 : p.max), step = p.step || 10;
+    var x0 = 44, x1 = 356, y = 104;
+    var s = '<rect x="0" y="0" width="400" height="190" fill="none"/>';
+    s += '<line x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '" stroke="#5E6C64" stroke-width="3" stroke-linecap="round"/>';
+    s += '<path d="M' + (x1 + 10) + ' ' + y + ' l-14 -6 v12z" fill="#5E6C64"/>';
+    s += '<text x="' + (x1 + 12) + '" y="' + (y - 8) + '" font-size="13" fill="#5E6C64">' + esc(p.unit || '') + '</text>';
+    var n, v, x;
+    for(v=min; v<=max+0.001; v+=step){
+      x = x0 + (x1 - x0) * (v - min) / Math.max(1, max - min);
+      s += '<line x1="' + x.toFixed(1) + '" y1="' + (y - 6) + '" x2="' + x.toFixed(1) + '" y2="' + (y + 6) + '" stroke="#8A949F" stroke-width="2"/>';
+      s += '<text x="' + x.toFixed(1) + '" y="' + (y + 24) + '" font-size="12" text-anchor="middle" fill="#7C8981">' + (Math.round(v * 100) / 100) + '</text>';
+    }
+    if(p.marks){
+      for(n=0;n<p.marks.length;n++){
+        var m = p.marks[n];
+        x = x0 + (x1 - x0) * (m.v - min) / Math.max(1, max - min);
+        var c = m.ok === false ? '#B3402F' : (m.color || '#2E7D5B');
+        s += '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="6" fill="' + c + '"/>';
+        s += '<text x="' + x.toFixed(1) + '" y="' + (y - 18) + '" font-size="12.5" font-weight="700" text-anchor="middle" fill="' + c + '">' + esc(m.label || m.v) + '</text>';
+      }
+    }
+    if(p.caption){ s += '<text x="200" y="166" font-size="13" text-anchor="middle" fill="#5E6C64">' + esc(p.caption) + '</text>'; }
+    return s;
+  },
+  shapes: function(p){
+    p = p || {};
+    var list = p.list || [{s:'circle',color:'#2E7D5B'},{s:'square',color:'#4B5FB0'},{s:'tri',color:'#C0662A'}];
+    var s = '';
+    var n = list.length || 1, gap = 400 / (n + 1), rr = Math.min(30, gap * 0.32);
+    for(var i=0;i<list.length;i++){
+      var x = gap * (i + 1), c = list[i].color || '#4B5FB0', lab = list[i].label || '';
+      if(list[i].s === 'circle'){ s += '<circle cx="' + x + '" cy="86" r="' + rr + '" fill="' + c + '"/>'; }
+      else if(list[i].s === 'square'){ var q = rr * 0.93; s += '<rect x="' + (x - q) + '" y="' + (86 - q) + '" width="' + (q * 2) + '" height="' + (q * 2) + '" rx="5" fill="' + c + '"/>'; }
+      else if(list[i].s === 'tri'){ s += '<path d="M' + x + ' ' + (86 - rr) + ' L' + (x + rr) + ' ' + (86 + rr * 0.85) + ' L' + (x - rr) + ' ' + (86 + rr * 0.85) + 'z" fill="' + c + '"/>'; }
+      else if(list[i].s === 'star'){ s += svStar(x, 86, rr, c); }
+      else if(list[i].s === 'diamond'){ s += '<path d="M' + x + ' ' + (86 - rr) + ' L' + (x + rr) + ' 86 L' + x + ' ' + (86 + rr) + ' L' + (x - rr) + ' 86z" fill="' + c + '"/>'; }
+      if(lab){ s += '<text x="' + x + '" y="152" font-size="' + Math.min(13.5, gap * 0.2) + '" font-weight="700" text-anchor="middle" fill="#5E6C64">' + esc(lab) + '</text>'; }
+    }
+    return s;
+  },
+  table: function(p){
+    p = p || {};
+    var head = p.head || ['이름','시간','거리'], rows = p.rows || [['가온','20분','1.2km'],['하람','25분','1.5km'],['지안','18분','1.1km']];
+    var hi = p.hi || [];
+    var x = 34, y = 34, w = 332, rh = 30, cw = w / Math.max(1, head.length);
+    var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + (rh * (rows.length + 1)) + '" rx="8" fill="#FFFDF7" stroke="#D9CBB2" stroke-width="2"/>';
+    for(var c=0;c<head.length;c++){
+      s += '<rect x="' + (x + c * cw) + '" y="' + y + '" width="' + cw + '" height="' + rh + '" fill="#E6EFE6"/>';
+      s += '<text x="' + (x + c * cw + cw / 2) + '" y="' + (y + 20) + '" font-size="13" font-weight="700" text-anchor="middle" fill="#2E6B4F">' + esc(head[c]) + '</text>';
+    }
+    for(var r=0;r<rows.length;r++){
+      for(var c2=0;c2<rows[r].length;c2++){
+        var on = hi.length && hi[0] === r && hi[1] === c2;
+        if(on){ s += '<rect x="' + (x + c2 * cw) + '" y="' + (y + rh * (r + 1)) + '" width="' + cw + '" height="' + rh + '" fill="#FDF0D6"/>'; }
+        s += '<text x="' + (x + c2 * cw + cw / 2) + '" y="' + (y + rh * (r + 1) + 20) + '" font-size="12.5" text-anchor="middle" fill="#33443B">' + esc(rows[r][c2]) + '</text>';
+      }
+    }
+    for(var i=0;i<=rows.length+1;i++){
+      s += '<line x1="' + x + '" y1="' + (y + rh * i) + '" x2="' + (x + w) + '" y2="' + (y + rh * i) + '" stroke="#E3D8C4" stroke-width="1.5"/>';
+    }
+    if(p.caption){ s += '<text x="200" y="' + (y + rh * (rows.length + 1) + 26) + '" font-size="12.5" text-anchor="middle" fill="#7C8981">' + esc(p.caption) + '</text>'; }
+    return s;
+  },
+  graph: function(p){
+    p = p || {};
+    var rows = p.rows || [{label:'월',v:12},{label:'화',v:18},{label:'수',v:9},{label:'목',v:15}];
+    var cap = p.cap || Math.max.apply(null, rows.map(function(r){ return r.v; })) || 10;
+    var base = 158, left = 52, bw = Math.min(46, 260 / rows.length), gap = (300 - bw * rows.length) / Math.max(1, rows.length + 1);
+    var s = '<line x1="' + left + '" y1="' + base + '" x2="' + (left + 300) + '" y2="' + base + '" stroke="#B9AE99" stroke-width="2"/>';
+    var cols = ['#2E7D5B','#4B5FB0','#C0662A','#B8882E','#3C8C86','#8A6AB0'];
+    for(var i=0;i<rows.length;i++){
+      var h = Math.max(4, 108 * rows[i].v / cap), x = left + 20 + i * (bw + gap);
+      s += '<rect x="' + x + '" y="' + (base - h) + '" width="' + bw + '" height="' + h + '" rx="5" fill="' + (rows[i].color || cols[i % cols.length]) + '"/>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (base - h - 7) + '" font-size="12" font-weight="700" text-anchor="middle" fill="#33443B">' + rows[i].v + (p.unit || '') + '</text>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (base + 18) + '" font-size="12.5" text-anchor="middle" fill="#7C8981">' + esc(rows[i].label) + '</text>';
+    }
+    if(p.caption){ s += '<text x="200" y="' + (base + 38) + '" font-size="12.5" text-anchor="middle" fill="#7C8981">' + esc(p.caption) + '</text>'; }
+    return s;
+  },
+  calendar: function(p){
+    p = p || {};
+    var marks = p.marks || [3, 11, 18];
+    var s = '<rect x="52" y="30" width="296" height="136" rx="10" fill="#FFFDF8" stroke="#E3CFCF" stroke-width="2"/>';
+    s += '<rect x="52" y="30" width="296" height="30" rx="10" fill="#E8735C"/><text x="200" y="51" font-size="14" font-weight="700" text-anchor="middle" fill="#FFFDF8">' + esc(p.month || '12월') + '</text>';
+    var days = ['월','화','수','목','금','토','일'];
+    for(var d=0;d<7;d++){
+      s += '<text x="' + (86 + d * 38) + '" y="76" font-size="11" text-anchor="middle" fill="#8A7D62">' + days[d] + '</text>';
+    }
+    var start = (p.start === undefined ? 0 : p.start);
+    for(var n=1;n<=31;n++){
+      var idx = start + n - 1, col = idx % 7, row = Math.floor(idx / 7);
+      var x = 86 + col * 38, y = 92 + row * 22;
+      if(y > 158) continue;
+      var on = marks.indexOf(n) >= 0;
+      if(on){ s += '<circle cx="' + x + '" cy="' + (y - 4) + '" r="9" fill="#FDF0D6" stroke="#E8735C" stroke-width="1.6"/>'; }
+      s += '<text x="' + x + '" y="' + y + '" font-size="10.5" text-anchor="middle" fill="' + (col >= 5 ? '#B3402F' : '#5E6C64') + '" font-weight="' + (on ? '800' : '400') + '">' + n + '</text>';
+    }
+    return s;
+  },
+  map: function(p){
+    p = p || {};
+    var s = '<rect x="24" y="24" width="352" height="142" rx="12" fill="#F3FAEE" stroke="#CFE3C2" stroke-width="2"/>';
+    s += '<path d="M44 148 q60 -10 80 -52 t96 -18 t96 -34" fill="none" stroke="#D9C4A9" stroke-width="14" stroke-linecap="round"/>';
+    s += '<path d="M44 148 q60 -10 80 -52 t96 -18 t96 -34" fill="none" stroke="#BFA98C" stroke-width="2" stroke-dasharray="5 7"/>';
+    var pts = p.pins || [{x:60,y:140,label:'집'},{x:196,y:96,label:'도서관'},{x:320,y:62,label:'공원'}];
+    for(var i=0;i<pts.length;i++){
+      var pt = pts[i];
+      s += '<circle cx="' + pt.x + '" cy="' + (pt.y - 10) + '" r="8" fill="#C0662A"/>';
+      s += '<path d="M' + pt.x + ' ' + (pt.y - 2) + ' l-5 8 h10z" fill="#C0662A"/>';
+      s += '<text x="' + pt.x + '" y="' + (pt.y + 18) + '" font-size="11.5" text-anchor="middle" fill="#5E6C64">' + esc(pt.label || '') + '</text>';
+    }
+    return s;
+  },
+  stationery: function(){
+    var s = '<rect x="44" y="96" width="150" height="56" rx="6" fill="#FBF4E8" stroke="#D9C4A9" stroke-width="2"/>';
+    s += '<line x1="44" y1="112" x2="194" y2="112" stroke="#D9C4A9" stroke-width="1.5"/>';
+    s += '<g transform="rotate(-28 128 84)"><rect x="70" y="74" width="116" height="14" rx="4" fill="#F2B33D"/><path d="M186 74 l18 7 -18 7z" fill="#E8D3B0"/><path d="M200 79 l4 2 -4 2z" fill="#3A2E28"/><rect x="70" y="74" width="12" height="14" fill="#E8735C"/></g>';
+    s += '<rect x="226" y="54" width="14" height="106" rx="3" fill="#9FC9E8" transform="rotate(14 233 107)"/>';
+    s += '<rect x="230" y="58" width="6" height="98" fill="#EAF4FB" transform="rotate(14 233 107)" opacity=".7"/>';
+    s += '<circle cx="292" cy="118" r="24" fill="#E8735C"/><circle cx="292" cy="118" r="12" fill="#FBF4E8"/>';
+    s += '<path d="M320 72 q10 -16 20 0 q-10 16 -20 0z" fill="#7FB069"/>';
+    return s;
+  }
+};
+
+/* ---- 장면 그리기 ---- */
+var _sceneSeq = 0;
+function renderSceneSVG(id, params){
+  var key = SCENE_DRAW[id] ? id : 'forest';
+  var bg = SCENE_BG[key] || SCENE_BG.forest;
+  var gid = 'teSky' + (++_sceneSeq);
+  var s = '<svg class="sceneSvg" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' +
+          esc((SCENES[key] || SCENES.forest).name) + ' 장면 그림">' +
+          '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="' + bg[0] + '"/><stop offset="1" stop-color="' + bg[1] + '"/></linearGradient></defs>' +
+          '<rect width="400" height="190" rx="16" fill="url(#' + gid + ')"/>';
+  try{ s += SCENE_DRAW[key](params || {}); }
+  catch(e){ s += svTree(200, 150, 1); }
+  s += '<rect x="1" y="1" width="398" height="188" rx="16" fill="none" stroke="rgba(32,48,42,.08)" stroke-width="2"/>';
+  s += '</svg>';
+  return s;
+}
+
+function sceneFigure(id, params){
+  if(!id) return '';
+  var sc = SCENES[id] || SCENES.forest;
+  return '<figure class="sceneBox">' + renderSceneSVG(id, params) +
+         '<figcaption class="sceneCap">그림 · ' + esc(sc.name) + '</figcaption></figure>';
+}
+
+function countScenes(){
+  var n = 0, k;
+  for(k in SCENE_DRAW){ if(SCENE_DRAW.hasOwnProperty(k)) n++; }
+  return n;
+}
+
+
+/* ============================================================
+   v4 · 모듈형 문항 뱅크 로더
+   data/ 아래 9개 파일이 window.TE_BANKS 에 스스로 등록하고,
+   여기서 학년 트랙별·난이도별로 묶어 TRACKS에 채웁니다.
+   file:// 로 열어도, GitHub Pages 로 열어도 같은 방식으로 동작합니다.
+   ============================================================ */
+
+var BANK_FILES = ['sprout_lit','sprout_thk','sprout_prb','tree_lit','tree_thk','tree_prb','forest_lit','forest_thk','forest_prb'];
+var BANK_DEFS = [
+  { key:'g12-lit',   track:'g12', axis:'lit',   file:'sprout_lit', name:'새싹 문해력' },
+  { key:'g12-think', track:'g12', axis:'think', file:'sprout_thk', name:'새싹 사고력' },
+  { key:'g12-solve', track:'g12', axis:'solve', file:'sprout_prb', name:'새싹 문제해결력' },
+  { key:'g34-lit',   track:'g34', axis:'lit',   file:'tree_lit',   name:'나무 문해력' },
+  { key:'g34-think', track:'g34', axis:'think', file:'tree_thk',   name:'나무 사고력' },
+  { key:'g34-solve', track:'g34', axis:'solve', file:'tree_prb',   name:'나무 문제해결력' },
+  { key:'g56-lit',   track:'g56', axis:'lit',   file:'forest_lit', name:'숲 문해력' },
+  { key:'g56-think', track:'g56', axis:'think', file:'forest_thk', name:'숲 사고력' },
+  { key:'g56-solve', track:'g56', axis:'solve', file:'forest_prb', name:'숲 문제해결력' }
+];
+var TE_BANKS = window.TE_BANKS = window.TE_BANKS || {};
+var bankLoadErr = [];
+var banksReady = false;
+
+function loadBanks(done){
+  if(typeof document === 'undefined' || !document.createElement){
+    assembleTracks(); done(); return;
+  }
+  var i = 0;
+  var base = (document.currentScript && document.currentScript.src) ? '' : '';
+  function next(){
+    if(i >= BANK_FILES.length){
+      var mi, missing = [];
+      for(mi=0; mi<BANK_DEFS.length; mi++){
+        if(!TE_BANKS[BANK_DEFS[mi].key]){ missing.push(BANK_DEFS[mi].key); }
+      }
+      if(missing.length){ bankLoadErr = bankLoadErr.concat(missing); }
+      assembleTracks();
+      banksReady = true;
+      done();
+      return;
+    }
+    var f = BANK_FILES[i];
+    var s = document.createElement('script');
+    var bust = (typeof location !== 'undefined' && String(location.protocol).indexOf('http') === 0) ? ('?v=' + APP_VERSION) : '';
+    s.src = 'data/' + f + '.js' + bust;
+    s.async = false;
+    s.onload = function(){ i++; next(); };
+    s.onerror = function(){ bankLoadErr.push(f); i++; next(); };
+    document.head.appendChild(s);
+  }
+  next();
+}
+
+function assembleTracks(){
+  var i, j, k, t, b, it;
+  for(k in TRACKS){ if(TRACKS.hasOwnProperty(k)){ TRACKS[k].all = []; } }
+  for(i=0;i<BANK_DEFS.length;i++){
+    var def = BANK_DEFS[i];
+    t = TRACKS[def.track];
+    if(!t) continue;
+    b = TE_BANKS[def.key];
+    if(!b || !b.items){ continue; }
+    t.banks = t.banks || {};
+    t.banks[def.axis] = b;
+    for(j=0;j<b.items.length;j++){
+      it = b.items[j];
+      it.track = def.track;
+      it.axis = def.axis;
+      it.bank = def.key;
+      if(!it.diff){ it.diff = 'solid'; }
+      it.order = i * 1000 + j;
+      t.all.push(it);
+    }
+  }
+  for(k in TRACKS){ if(TRACKS.hasOwnProperty(k)){ TRACKS[k].all.sort(function(a, b2){ return a.order - b2.order; }); } }
+  balanceChoiceOrder();
+  syncTrackItems();
+}
+
+/* 정답이 늘 1번 자리에 오는 것을 막는다.
+   - 해설이 “첫 번째/두 번째”처럼 자리로 설명하는 문항, A/B/C 보기, 숫자만 있는 보기는 건드리지 않는다.
+   - 나머지는 보기를 돌려 정답 위치를 0,1,2,3 순환으로 고르게 둔다. (내용·정답은 그대로) */
+function balanceChoiceOrder(){
+  var seqs = {}, k, i, j, it, n, txt, skip, opts;
+  for(k in TRACKS){
+    if(!TRACKS.hasOwnProperty(k)) continue;
+    var all = TRACKS[k].all || [];
+    for(i=0;i<all.length;i++){
+      it = all[i];
+      if(it.type !== 'choice' || !it.options || it.options.length < 3) continue;
+      opts = it.options; n = opts.length;
+      txt = (it.hint || '');
+      if(it.explain){ for(j=0;j<it.explain.length;j++){ txt += ' ' + (it.explain[j].t || '') + ' ' + (it.explain[j].d || ''); } }
+      if(/(첫|두|세|네) 번째 보기|보기 중 (첫|두|세|네) 번째|마지막 보기/.test(txt)) continue;
+      skip = false;
+      for(j=0;j<n;j++){ if(/^[A-Da-d](\s|·|[:.)]|$)/.test(opts[j].t)) skip = true; }
+      if(skip) continue;
+      var target = (seqs[n] || 0) % n; seqs[n] = (seqs[n] || 0) + 1;
+      if(it.answer !== target){
+        var off = (it.answer - target + n) % n;
+        it.options = opts.slice(off).concat(opts.slice(0, off));
+        it.answer = target;
+      }
+    }
+  }
+}
+
+/* 한 회차는 난이도별 30문항(영역별 10문항).
+   뱅크에는 난이도마다 영역별 20문항이 있으므로, 그중 10문항을 골라 회차를 만든다.
+   - 아직 정답으로 마치지 않은 문항을 먼저 고른다(진도가 앞으로 나감).
+   - 모두 마친 영역은 회차 수에 따라 10문항씩 돌려 가며 복습한다.
+   - 회차 도중에는 고른 문항이 바뀌지 않도록 진행 기록(ids)에 묶어 둔다. */
+var SESSION_PER_AXIS = 10;
+
+function axisPool(t, d, ax){
+  var out = [], i, all = t.all || [];
+  for(i=0;i<all.length;i++){ if(all[i].diff === d && all[i].axis === ax) out.push(all[i]); }
+  return out;
+}
+
+function pickAxisItems(t, d, ax, lockIds){
+  var pool = axisPool(t, d, ax), per = SESSION_PER_AXIS, i, j, out = [];
+  if(!pool.length) return out;
+  if(pool.length <= per) return pool;
+  if(lockIds && lockIds.length){
+    var locked = [];
+    for(i=0;i<pool.length;i++){ if(lockIds.indexOf(pool[i].id) >= 0) locked.push(pool[i]); }
+    if(locked.length === per) return locked;
+  }
+  var doneMap = (typeof state !== 'undefined' && state.done && state.done[t.id]) ? state.done[t.id] : {};
+  var fresh = [], seen = [];
+  for(i=0;i<pool.length;i++){ if(doneMap[pool[i].id]) seen.push(pool[i]); else fresh.push(pool[i]); }
+  out = fresh.slice(0, per);
+  if(out.length < per && seen.length){
+    var sess = 0;
+    if(typeof state !== 'undefined' && state.history){
+      for(j=0;j<state.history.length;j++){ if(state.history[j].trackId === t.id && state.history[j].diffId === d) sess++; }
+    }
+    var off = (sess * per) % seen.length;
+    for(i=0;i<seen.length && out.length<per;i++){ out.push(seen[(off + i) % seen.length]); }
+  }
+  return out;
+}
+
+function syncTrackItems(diffId){
+  var d = diffId || (typeof state !== 'undefined' && state.diffId ? state.diffId : 'solid');
+  var k, i, ax, list, t, all, prg, lockIds;
+  for(k in TRACKS){
+    if(!TRACKS.hasOwnProperty(k)) continue;
+    t = TRACKS[k];
+    all = t.all || [];
+    if(!all.length){ continue; }
+    prg = (typeof state !== 'undefined' && state.progress) ? state.progress[k + '|' + d] : null;
+    lockIds = (prg && prg.ids && prg.diff === d) ? prg.ids : null;
+    list = [];
+    for(ax=0; ax<AXIS_ORDER.length; ax++){
+      list = list.concat(pickAxisItems(t, d, AXIS_ORDER[ax], lockIds));
+    }
+    /* 오답노트에서 다시 풀 때는 그 문항이 회차에 들어 있게 한다 */
+    if(typeof state !== 'undefined' && state.replay && state.replay.trackId === k && list.length){
+      var rp = findItem(state.replay.itemId);
+      if(rp && rp.track === k && rp.diff === d){
+        var has = false;
+        for(i=0;i<list.length;i++){ if(list[i].id === rp.id){ has = true; break; } }
+        if(!has){ list[list.length - 1] = rp; }
+      }
+    }
+    t.items = list;
+  }
+}
+
+function itemCount(diffId){
+  var n = 0, k, i;
+  for(k in TRACKS){
+    if(!TRACKS.hasOwnProperty(k)) continue;
+    var all = TRACKS[k].all || [];
+    for(i=0;i<all.length;i++){ if(!diffId || all[i].diff === diffId) n++; }
+  }
+  return n;
+}
+
+function bankStat(){
+  var out = [], i, b, d, c;
+  for(i=0;i<BANK_DEFS.length;i++){
+    b = TE_BANKS[BANK_DEFS[i].key];
+    c = { key:BANK_DEFS[i].key, name:BANK_DEFS[i].name, total:0, basic:0, solid:0, challenge:0, types:{}, scenes:{} };
+    if(b && b.items){
+      c.total = b.items.length;
+      for(var j=0;j<b.items.length;j++){
+        d = b.items[j].diff || 'solid';
+        if(c[d] !== undefined) c[d]++;
+        c.types[b.items[j].type] = (c.types[b.items[j].type] || 0) + 1;
+        c.scenes[b.items[j].scene] = (c.scenes[b.items[j].scene] || 0) + 1;
+      }
+    }
+    out.push(c);
+  }
+  return out;
+}
 
 
 /* ============================================================
@@ -2335,7 +2570,7 @@ function packReport(m){
   for(k in (m.done || {})){
     ids = m.done[k];
     if(!ids || !ids.length) continue;
-    o.dn[k] = ids.slice();
+    o.dn[k] = ids.slice(0, 180);
   }
   return o;
 }
@@ -2384,7 +2619,7 @@ function reportModelFromPack(o){
       tk = ['g12','g34','g56'][i]; ids = o.dn[tk];
       if(!ids || !ids.length || !TRACKS[tk]) continue;
       var keep = [];
-      for(var j=0;j<ids.length && j<40;j++){ if(itemById(TRACKS[tk], String(ids[j]))) keep.push(String(ids[j])); }
+      for(var j=0;j<ids.length && j<180;j++){ if(itemById(TRACKS[tk], String(ids[j]))) keep.push(String(ids[j])); }
       if(keep.length) m.done[tk] = keep;
     }
   }
@@ -2517,8 +2752,8 @@ function pWeakTip(key){
   return '';
 }
 function pGradeableTotal(t){
-  var n = 0, i;
-  for(i=0;i<t.items.length;i++){ if(t.items[i].type !== 'open') n++; }
+  var n = 0, i, arr = (t.all && t.all.length) ? t.all : t.items;
+  for(i=0;i<arr.length;i++){ if(arr[i].type !== 'open') n++; }
   return n;
 }
 function pTrackDone(m, trackId){
@@ -2579,6 +2814,8 @@ var state = {
   replay:null,            /* {trackId, itemId} 오답 다시 풀기 */
   saved:false,
   speaking:null,
+  voiceRate:'normal',     /* v4 · 읽기 속도 slow|normal|fast */
+  lastScene:null,         /* v4 · 마지막으로 본 장면(도감 표시용) */
   /* v3 */
   game:null,              /* 진행 중인 두뇌 미니게임 상태 */
   gameRec:{},             /* 게임별 최고 기록 */
@@ -2848,15 +3085,104 @@ function sfx(kind){
   }
 }
 
-/* ===== 한국어 읽어주기 (speechSynthesis) ===== */
+/* ===== 한국어 읽어주기 v4 (speechSynthesis) =====
+   · 기기에서 쓸 수 있는 한국어 음성을 우선순위로 자동 선택
+     (Google 한국의 > Microsoft SunHi/Heami/Yuna > 기타 ko-KR)
+   · 문장 단위로 끊어 읽고, 지금 읽는 문장을 화면에서 표시
+   · 읽기 속도 3단계: 천천히 0.85x / 보통 1.0x / 빠르게 1.15x
+*/
+var SPEECH_RATES = [
+  { id:'slow',   v:0.85, label:'천천히' },
+  { id:'normal', v:1.00, label:'보통' },
+  { id:'fast',   v:1.15, label:'빠르게' }
+];
+var SPK = { voices:[], voiceName:'', chunks:[], k:0, timer:null, gen:0 };
+
 function canSpeak(){
   return typeof window !== 'undefined' && !!window &&
          ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window);
 }
+function rateNow(){
+  for(var i=0;i<SPEECH_RATES.length;i++){ if(SPEECH_RATES[i].id === state.voiceRate) return SPEECH_RATES[i]; }
+  return SPEECH_RATES[1];
+}
+function nextRate(){
+  var id = state.voiceRate || 'normal';
+  for(var i=0;i<SPEECH_RATES.length;i++){
+    if(SPEECH_RATES[i].id === id) return SPEECH_RATES[(i + 1) % SPEECH_RATES.length].id;
+  }
+  return 'normal';
+}
+/* 한국어 음성 우선순위 */
+function scoreVoice(v){
+  var n = String(v.name || ''), l = String(v.lang || '').toLowerCase();
+  if(l.indexOf('ko') !== 0 && l.indexOf('ko-') !== 0){ return -1; }
+  var sc = 0;
+  if(v.localService){ sc += 1; }
+  if(/Google/i.test(n)){ sc += 60; }
+  if(/한국의|Korean/i.test(n)){ sc += 30; }
+  if(/SunHi|Heami|Yuna|JungHo|Jina/i.test(n)){ sc += 55; }
+  if(/Microsoft/i.test(n)){ sc += 10; }
+  if(/Natural|Neural/i.test(n)){ sc += 50; }
+  if(/Apple|Siri/i.test(n)){ sc += 20; }
+  if(l === 'ko-kr'){ sc += 8; }
+  return sc;
+}
+function pickVoice(){
+  if(!canSpeak()) return null;
+  try{
+    var vs = window.speechSynthesis.getVoices() || [], best = null, bs = -1, i, sc;
+    for(i=0;i<vs.length;i++){
+      sc = scoreVoice(vs[i]);
+      if(sc > bs){ bs = sc; best = vs[i]; }
+    }
+    if(best){
+      SPK.voices = vs;
+      SPK.voiceName = best.name;
+      return best;
+    }
+  }catch(e){}
+  return null;
+}
+function voiceNameNow(){
+  if(SPK.voiceName) return SPK.voiceName;
+  if(!canSpeak()) return '이 기기 음성';
+  var v = pickVoice();
+  return v ? v.name : '이 기기 기본 음성';
+}
+if(canSpeak()){
+  try{
+    window.speechSynthesis.onvoiceschanged = function(){ pickVoice(); };
+    pickVoice();
+  }catch(e){}
+}
+
 function stopSpeak(){
+  SPK.gen++;
   state.speaking = null;
+  SPK.chunks = [];
+  SPK.k = 0;
+  if(SPK.timer){ clearTimeout(SPK.timer); SPK.timer = null; }
   try{ if(canSpeak()) window.speechSynthesis.cancel(); }catch(e){}
+  clearReadingMark();
   refreshSpeakLabels();
+}
+function clearReadingMark(){
+  if(typeof document === 'undefined' || !document.querySelectorAll) return;
+  try{
+    var on = document.querySelectorAll('.readingNow');
+    for(var i=0;i<on.length;i++){ on[i].className = String(on[i].className).replace(/\s*readingNow/g, ''); }
+  }catch(e){}
+}
+function markReading(sel){
+  clearReadingMark();
+  if(!sel || typeof document === 'undefined' || !document.querySelector) return;
+  try{
+    var el = document.querySelector(sel);
+    if(!el) return;
+    el.className = (el.className ? el.className + ' ' : '') + 'readingNow';
+    if(el.scrollIntoView){ el.scrollIntoView({ block:'center', behavior:'smooth' }); }
+  }catch(e){}
 }
 function refreshSpeakLabels(){
   if(typeof document === 'undefined' || !document.querySelectorAll) return;
@@ -2871,48 +3197,86 @@ function refreshSpeakLabels(){
     }
   }catch(e){}
 }
-function speakKindText(kind){
+
+/* 읽을 문장 목록: {text, sel} — sel 은 그 문장을 화면에서 표시할 선택자 */
+function speechChunks(kind){
   var it = currentItem();
-  if(!it) return '';
+  if(!it) return [];
+  var out = [], i, lines;
   if(kind === 'q'){
-    var s = it.title + '. ' + stripTags(it.prompt);
-    if(it.story) s += ' ' + String(it.story).replace(/\n/g, ' ');
-    return s;
+    out.push({ text: it.title, sel: '.qtitle' });
+    if(it.prompt){ out.push({ text: stripTags(it.prompt), sel: '.prompt' }); }
+    if(it.story){
+      lines = String(it.story).split('\n');
+      for(i=0;i<lines.length;i++){
+        if(lines[i].trim()) out.push({ text: lines[i], sel: '.storyLine[data-line="' + i + '"]' });
+      }
+    }
+    if(!it.story && it.passage){
+      for(i=0;i<it.passage.length;i++){ out.push({ text: it.passage[i], sel: '.passage .sent[data-i="' + i + '"]' }); }
+    }
+    return out;
   }
   if(kind === 'passage'){
-    if(it.passage) return it.passage.join(' ');
-    if(it.passageRef){ var p = findItem(it.passageRef); if(p && p.passage) return p.passage.join(' '); }
-    return '';
+    var ps = it.passage;
+    if(!ps && it.passageRef){ var p = findItem(it.passageRef); if(p && p.passage) ps = p.passage; }
+    if(ps){
+      for(i=0;i<ps.length;i++){ out.push({ text: ps[i], sel: '.passage .sent[data-i="' + i + '"]' }); }
+    }
+    return out;
   }
-  if(kind === 'hint'){ return it.hint || ''; }
-  return '';
+  if(kind === 'hint' && it.hint){ out.push({ text: it.hint, sel: '.fbMsg' }); return out; }
+  if(kind === 'explain' && it.explain){
+    var s = it.explain[Math.min(state.stepIdx, it.explain.length - 1)];
+    if(s){ out.push({ text: s.t + '. ' + s.d, sel: '.stepBody' }); }
+    return out;
+  }
+  return out;
 }
-function readAloud(kind, el){
-  if(!canSpeak()) return;
+function speakNext(){
+  var gen = SPK.gen;
+  if(gen !== SPK.gen) return;
+  if(!state.speaking){ return; }
+  if(SPK.k >= SPK.chunks.length){
+    stopSpeak();
+    return;
+  }
+  var c = SPK.chunks[SPK.k];
   var synth = window.speechSynthesis;
   try{
-    var was = state.speaking;
-    if(was){
-      synth.cancel();
-      state.speaking = null;
-      refreshSpeakLabels();
-      if(was === kind) return;
-    }
-    var txt = speakKindText(kind);
-    if(!txt){ toast('읽어줄 내용이 없어요.'); return; }
-    var u = new window.SpeechSynthesisUtterance(txt);
+    var u = new window.SpeechSynthesisUtterance(c.text);
     u.lang = 'ko-KR';
-    u.rate = 0.94;
-    u.pitch = 1.02;
-    u.onend = function(){ state.speaking = null; refreshSpeakLabels(); };
-    u.onerror = function(){ state.speaking = null; refreshSpeakLabels(); };
-    state.speaking = kind;
+    var v = pickVoice();
+    if(v){ try{ u.voice = v; }catch(e){} }
+    u.rate = rateNow().v;
+    u.pitch = 1.0;
+    u.volume = 1;
+    markReading(c.sel);
+    u.onend = function(){
+      if(gen !== SPK.gen) return;
+      SPK.k++;
+      SPK.timer = setTimeout(function(){ if(gen === SPK.gen) speakNext(); }, 200);
+    };
+    u.onerror = function(){ if(gen === SPK.gen){ stopSpeak(); } };
     synth.speak(u);
-    refreshSpeakLabels();
-  }catch(e){
-    state.speaking = null;
-    refreshSpeakLabels();
+  }catch(e){ stopSpeak(); }
+}
+function readAloud(kind, el){
+  if(!canSpeak()){ toast('이 브라우저에서는 읽어주기를 쓸 수 없어요.'); return; }
+  var was = state.speaking;
+  if(was){
+    stopSpeak();
+    if(was === kind) return;
   }
+  var chunks = speechChunks(kind);
+  if(!chunks.length){ toast('읽어줄 내용이 없어요.'); return; }
+  SPK.chunks = chunks;
+  SPK.k = 0;
+  SPK.gen++;
+  state.speaking = kind;
+  refreshSpeakLabels();
+  speakNext();
+  if(typeof sfx === 'function'){ /* 읽기 시작은 조용히 */ }
 }
 function speakBtn(kind){
   if(!canSpeak()) return '';
@@ -2920,6 +3284,12 @@ function speakBtn(kind){
   return '<button class="speakBtn' + (on ? ' playing' : '') + '" data-act="speak" data-speak="' + kind + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + (on ? '읽어주기 멈추기' : '읽어주기') + '">' +
     (on ? icon('stop') + '<span>멈추기</span>' : icon('speak') + '<span>읽어주기</span>') +
     '</button>';
+}
+function rateBtn(){
+  if(!canSpeak()) return '';
+  var r = rateNow();
+  return '<button class="navbtn rateBtn" data-act="rate" aria-label="읽기 속도 ' + r.label + ', 바꾸기" title="읽기 속도 ' + r.label + '">' +
+    '<span class="rateX">' + (r.v.toFixed(2)) + 'x</span><span class="lbl">' + r.label + '</span></button>';
 }
 
 /* ===== 저장소 ===== */
@@ -2948,6 +3318,7 @@ function saveStore(){
       wrong: state.wrong,
       sound: state.sound,
       diff: state.diffId,
+      voiceRate: state.voiceRate,
       /* v3 */
       gameRec: state.gameRec,
       gameGrade: state.gameGrade,
@@ -2960,11 +3331,13 @@ function saveStore(){
 
 /* ===== 조회 도우미 ===== */
 function itemById(track, id){
-  for(var i=0;i<track.items.length;i++){ if(track.items[i].id === id){ return track.items[i]; } }
+  var arr = (track.all && track.all.length) ? track.all : track.items;
+  for(var i=0;i<arr.length;i++){ if(arr[i].id === id){ return arr[i]; } }
   return null;
 }
 function findItem(id){
   for(var tk in TRACKS){
+    if(!TRACKS.hasOwnProperty(tk)) continue;
     var f = itemById(TRACKS[tk], id);
     if(f) return f;
   }
@@ -3120,6 +3493,7 @@ function appbar(mode){
   if(mode === 'mission' || mode === 'report' || mode === 'wrong'){
     h += navButton('tracks', '트랙 바꾸기', 'swap');
   }
+  if(mode === 'mission'){ h += rateBtn(); }
   h += '<button class="navbtn ' + (state.sound ? 'on' : 'off') + '" data-act="sound" aria-label="효과음 ' + (state.sound ? '켜짐, 끄기' : '꺼짐, 켜기') + '" title="효과음 ' + (state.sound ? '끄기' : '켜기') + '" aria-pressed="' + (state.sound ? 'true' : 'false') + '">' +
        icon(state.sound ? 'sound' : 'mute') + '<span class="lbl">소리</span></button>';
   h += '<button class="navbtn" data-act="lock" aria-label="잠금" title="잠금">' + icon('lock') + '<span class="lbl">잠금</span></button>';
@@ -3147,10 +3521,10 @@ function viewGate(){
         '<button class="gateParent" data-act="parent-open" type="button">👨‍👩‍👧‍👦 부모님이신가요? 아이 진행 과정 보기</button>' +
       '</form>' +
       '<div class="gateFoot">' +
-        '<div><span class="demoPill">시제품 안내</span> 테스트용 입장 코드는 <b>5883</b> 이에요.</div>' +
+        '<div><span class="demoPill">이용 안내</span> 입장 코드는 구매 후 안내드려요. 먼저 <b>체험하기</b>로 둘러보세요.</div>' +
         '<div style="margin-top:8px">이름·전화번호·이메일을 받지 않습니다. 학습 기록은 이 기기 안에만 저장돼요.</div>' +
         '<div style="margin-top:8px">부모님은 <b>부모님 보기</b>에서 진행 과정을 한눈에 보고, 링크·코드로 다른 폰에 보낼 수 있어요.</div>' +
-        '<div style="margin-top:8px">그림·문항·소리·음성은 모두 이 파일 안에서 직접 만들고, 바깥으로 아무것도 보내지 않아요.</div>' +
+        '<div style="margin-top:8px">지문·문제·그림·소리·음성은 모두 직접 창작했고, 학습 기록은 바깥으로 보내지 않아요.</div>' +
         '<div style="margin-top:8px">🎮 두뇌게임은 학년·난이도에 맞춰 집중력·기억력·추리력을 짧게 단련해요.</div>' +
       '</div>' +
     '</div></div>';
@@ -3241,7 +3615,7 @@ function viewTracks(){
   h += duelEntryCard();
 
   h += historyCard();
-  h += '<div class="footerNote">서버·유료 API 없이 이 파일 하나로 동작하는 시제품이에요.<br>기록·오답노트는 이 기기의 브라우저 저장소에만 남고, 어디로도 전송되지 않아요.</div>';
+  h += '<div class="footerNote">서버·유료 API 없이 내려받은 파일만으로 동작하는 학습 앱이에요.<br>기록·오답노트는 이 기기의 브라우저 저장소에만 남고, 어디로도 전송되지 않아요.</div>';
   h += '</div>';
   return h;
 }
@@ -3752,10 +4126,16 @@ function viewMission(){
        '</div>';
   h += '<h1 class="qtitle">' + esc(it.title) + '</h1>';
   h += '<p class="prompt">' + it.prompt + '</p>';
+  if(it.scene){ h += sceneFigure(it.scene, it.sceneParams); }
 
   if(it.type === 'highlight'){ h += viewPassage(it, r); }
   else if(it.passageRef){ h += passageRefBlock(it); }
-  if(it.story){ h += '<div class="story">' + esc(it.story) + '</div>'; }
+  if(it.story){
+    var sl = String(it.story).split('\n');
+    h += '<div class="story">';
+    for(var li=0; li<sl.length; li++){ if(sl[li].trim()){ h += '<div class="storyLine" data-line="' + li + '">' + esc(sl[li]) + '</div>'; } }
+    h += '</div>';
+  }
   if(it.cards){ h += viewCards(it.cards); }
 
   if(it.type === 'choice'){ h += viewChoices(it, r); }
@@ -3817,7 +4197,7 @@ function passageRefBlock(it){
   if(open){
     h += '<div class="passage">';
     for(var i=0;i<found.passage.length;i++){
-      h += '<div class="sent static"><span class="no">' + (i + 1) + '</span>' + esc(found.passage[i]) + '</div>';
+      h += '<div class="sent static" data-i="' + i + '"><span class="no">' + (i + 1) + '</span>' + esc(found.passage[i]) + '</div>';
     }
     h += '</div>';
   } else {
@@ -4105,6 +4485,28 @@ function renderViz(v){
     }
     b += '</div>';
     return b;
+  }
+  if(v.type === 'scene'){
+    var vcap = v.caption ? '<div class="vizCap">' + esc(v.caption) + '</div>' : '';
+    return '<div class="viz vizScene">' + renderSceneSVG(v.id || 'forest', v.params) + vcap + '</div>';
+  }
+  if(v.type === 'table'){
+    return '<div class="viz">' + renderSceneSVG('table', v) + '</div>';
+  }
+  if(v.type === 'numberline'){
+    return '<div class="viz">' + renderSceneSVG('numberline', v) + '</div>';
+  }
+  if(v.type === 'graph'){
+    return '<div class="viz">' + renderSceneSVG('graph', v) + '</div>';
+  }
+  if(v.type === 'shapes'){
+    return '<div class="viz">' + renderSceneSVG('shapes', v) + '</div>';
+  }
+  if(v.type === 'calendar'){
+    return '<div class="viz">' + renderSceneSVG('calendar', v) + '</div>';
+  }
+  if(v.type === 'map'){
+    return '<div class="viz">' + renderSceneSVG('map', v) + '</div>';
   }
   if(v.type === 'scale'){
     var diff = v.right - v.left;
@@ -4924,6 +5326,8 @@ function startTrack(id, resume){
   state.passageOpen = {};
   state.replay = null;
   state.saved = false;
+  state.diffId = DIFFS[state.diffId] ? state.diffId : 'solid';
+  syncTrackItems(state.diffId);
 
   if(resume && state.progress[key]){
     var p = state.progress[key];
@@ -4932,6 +5336,9 @@ function startTrack(id, resume){
   } else if(!resume){
     delete state.progress[key];
     saveStore();
+    syncTrackItems(state.diffId);
+    state.answers = {};
+    state.idx = 0;
   }
   state.screen = 'mission';
   render();
@@ -4940,8 +5347,11 @@ function startTrack(id, resume){
 
 function saveProgress(){
   if(state.replay || !state.trackId || state.screen !== 'mission') return;
+  var t = TRACKS[state.trackId];
+  var ids = [], i;
+  if(t && t.items){ for(i=0;i<t.items.length;i++){ ids.push(t.items[i].id); } }
   state.progress[progressKey(state.trackId)] = {
-    idx: state.idx, answers: state.answers, updated: nowMs()
+    idx: state.idx, answers: state.answers, ids: ids, diff: state.diffId, updated: nowMs()
   };
   saveStore();
 }
@@ -5059,7 +5469,7 @@ function doAction(act, el){
       state.unlocked = true; state.gateErr = ''; state.screen = 'tracks';
       saveStore(); sfx('correct'); render();
     } else {
-      state.gateErr = '입장 코드가 달라요. 테스트용 코드는 5883 이에요.';
+      state.gateErr = '입장 코드가 달라요. 입장 코드를 다시 확인해 주세요.';
       render();
     }
     return;
@@ -5097,11 +5507,19 @@ function doAction(act, el){
   if(act === 'diff'){
     var nd = el.getAttribute('data-diff');
     if(DIFFS[nd]){
-      state.diffId = nd;
+      state.diffId = nd; syncTrackItems(nd);
       saveStore();
       render();
       toast('난이도 ' + DIFFS[nd].icon + ' ' + DIFFS[nd].name + ' · ' + DIFFS[nd].sub);
     }
+    return;
+  }
+  if(act === 'rate'){
+    state.voiceRate = nextRate();
+    saveStore();
+    stopSpeak();
+    render();
+    toast('읽기 속도 ' + rateNow().label + ' (' + rateNow().v.toFixed(2) + 'x)');
     return;
   }
   if(act === 'sound'){
@@ -5143,7 +5561,9 @@ function doAction(act, el){
     var entry = null;
     for(var wi=0; wi<state.wrong.length; wi++){ if(state.wrong[wi].key === key) entry = state.wrong[wi]; }
     if(!entry){ toast('문항을 찾을 수 없어요.'); return; }
+    if(DIFFS[entry.diffId] && state.diffId !== entry.diffId){ state.diffId = entry.diffId; syncTrackItems(entry.diffId); }
     var idx = indexOfItem(entry.trackId, entry.itemId);
+    if(idx < 0){ syncTrackItems(entry.diffId || 'solid'); idx = indexOfItem(entry.trackId, entry.itemId); }
     if(idx < 0){ toast('문항을 찾을 수 없어요.'); return; }
     stopSpeak();
     state.trackId = entry.trackId;
@@ -6122,6 +6542,7 @@ function chalShareHtml(){
 
 /* ===== 렌더 · 연결 ===== */
 function render(){
+  if(typeof syncTrackItems === 'function' && typeof TRACKS !== 'undefined'){ syncTrackItems(state.diffId); }
   var app = byId('app');
   if(!app) return;
   if(state.screen === 'gate'){ app.innerHTML = viewGate(); }
@@ -6211,7 +6632,7 @@ function onKey(e){
   if(e.key === 'Escape' && state.screen === 'duel'){ doAction('duel-home', null); }
 }
 
-function boot(){
+function bootCore(){
   store = loadStore();
   state.history = Array.isArray(store.history) ? store.history : [];
   state.days = Array.isArray(store.days) ? store.days : [];
@@ -6222,10 +6643,12 @@ function boot(){
   state.unlocked = !!store.unlocked;
   state.sound = store.sound !== false;
   state.diffId = DIFFS[store.diff] ? store.diff : 'solid';
+  state.done = (store.done && typeof store.done === 'object') ? store.done : {};
+  state.voiceRate = (function(){ for(var ri=0;ri<SPEECH_RATES.length;ri++){ if(SPEECH_RATES[ri].id === store.voiceRate) return store.voiceRate; } return 'normal'; })();
+  if(typeof syncTrackItems === 'function'){ syncTrackItems(state.diffId); }
   state.gameRec = (store.gameRec && typeof store.gameRec === 'object') ? store.gameRec : {};
   state.gameGrade = TRACKS[store.gameGrade] ? store.gameGrade : 'g34';
   state.charsRead = Math.max(0, Number(store.charsRead) || 0);
-  state.done = (store.done && typeof store.done === 'object') ? store.done : {};
   /* 이전에 이어하기로 남은 정답도 트랙 진도에 반영 */
   for(var pk in state.progress){
     var prg = state.progress[pk];
@@ -6269,9 +6692,42 @@ function boot(){
   if(state.migrated){ saveStore(); }
 }
 
+/* v4 · data/ 모듈을 먼저 불러온 뒤 앱을 시작한다 */
+function showLoading(){
+  var app = byId('app');
+  if(!app) return;
+  app.innerHTML = '<div class="loadingWrap"><div class="loadingCard">' +
+    '<div class="loadingLeaf">' + leafMark() + '</div>' +
+    '<div class="loadingTitle">생각탐험대</div>' +
+    '<div class="loadingSub">문항 270개를 불러오는 중이에요…</div>' +
+    '<div class="loadingBar"><i></i></div>' +
+    '<div class="loadingHint">처음 한 번만 조금 걸려요.</div></div></div>';
+}
+function boot(){
+  showLoading();
+  if(typeof loadBanks !== 'function'){ bootCore(); return; }
+  var t0 = nowMs();
+  loadBanks(function(){
+    if(bankLoadErr.length){
+      var app = byId('app');
+      if(app){
+        app.innerHTML = '<div class="loadingWrap"><div class="loadingCard">' +
+          '<div class="loadingTitle">문항 파일을 불러오지 못했어요</div>' +
+          '<div class="loadingSub">data 폴더의 9개 파일이 index.html 옆에 있는지 확인해 주세요.</div>' +
+          '<div class="loadingHint">' + esc(bankLoadErr.join(', ')) + '</div></div></div>';
+      }
+      return;
+    }
+    bootCore();
+    try{ if(typeof state !== 'undefined'){ state.bankLoadMs = nowMs() - t0; } }catch(e){}
+    if(bankLoadErr.length === 0 && state.screen === 'gate'){ /* 준비 완료 */ }
+  });
+}
 if(typeof document !== 'undefined' && document.addEventListener){
   document.addEventListener('DOMContentLoaded', boot);
 }
+window.TE_SELF_TEST = function(){ return selfTest(); };
+window.TE_APP = { state:state, TRACKS:TRACKS, DIFFS:DIFFS, BANKS:TE_BANKS, SCENES:SCENES, renderSceneSVG:renderSceneSVG, countScenes:countScenes, bankStat:bankStat, itemCount:itemCount, syncTrackItems:syncTrackItems, assembleTracks:assembleTracks, speechChunks:speechChunks, rateNow:rateNow, version:APP_VERSION };
 
 /* ============================================================
    자체 검증(selfTest) — 브라우저 동작에는 영향 없음.
@@ -6314,7 +6770,7 @@ function correctResp(it){
     }
     r.v = v;
   }
-  else if(it.type === 'open'){ r.text = '이 글에서 더 알고 싶은 것을 길게 질문으로 적어 봅니다.'; }
+  else if(it.type === 'open'){ r.text = '이 글에서 더 알고 싶은 점을 질문으로 길게 적어 봅니다. 왜냐하면 답을 찾으려면 먼저 물어야 하기 때문입니다.'; }
   return r;
 }
 function wrongResp(it){
@@ -6332,6 +6788,14 @@ function wrongResp(it){
   return r;
 }
 
+function firstChoiceItem(trackId){
+  var t = TRACKS[trackId], i;
+  if(t.items && t.items.length){ for(i=0;i<t.items.length;i++){ if(t.items[i].type === 'choice') return t.items[i]; } }
+  var arr = (t.all && t.all.length) ? t.all : t.items;
+  for(i=0;i<arr.length;i++){ if(arr[i].type === 'choice' && arr[i].reason) return arr[i]; }
+  return arr[0];
+}
+
 function selfTest(){
   var out = { ok:true, errors:[], renders:{}, checks:[], samples:{} };
   function R(name, fn){
@@ -6346,6 +6810,7 @@ function selfTest(){
       return '';
     }
   }
+  syncTrackItems(state.diffId);
   var snapshot = JSON.stringify({
     screen:state.screen, trackId:state.trackId, idx:state.idx, answers:state.answers,
     fb:state.fb, stepIdx:state.stepIdx, report:state.report, diffId:state.diffId,
@@ -6425,6 +6890,7 @@ function selfTest(){
       var diffs = ['basic','solid','challenge'];
       for(var di=0; di<diffs.length; di++){
         state.diffId = diffs[di];
+        syncTrackItems(diffs[di]);
         var answers = {};
         for(var j=0;j<t.items.length;j++){
           answers[t.items[j].id] = freshResp(t.items[j]);
@@ -6444,7 +6910,7 @@ function selfTest(){
     }
 
     /* 오답노트 화면 */
-    var sample = TRACKS.g34.items[3];
+    var sample = firstChoiceItem('g34');
     state.wrong = [{
       key:'g34|' + sample.id + '|solid', trackId:'g34', trackName:TRACKS.g34.name, grade:TRACKS.g34.grade,
       itemId:sample.id, diffId:'solid', diffIcon:'🌿', diffName:'탄탄',
@@ -6461,11 +6927,13 @@ function selfTest(){
     state.diffId = 'solid';
 
     /* 실제 액션 흐름: 정답 제출 */
-    state.screen = 'mission'; state.trackId = 'g34'; state.idx = 3;
+    state.screen = 'mission'; state.trackId = 'g34';
+    state.diffId = 'solid'; syncTrackItems('solid');
     state.answers = {}; state.fb = null; state.stepIdx = 0; state.replay = null;
-    var choice = TRACKS.g34.items[3];
+    var choice = firstChoiceItem('g34');
+    state.idx = Math.max(0, indexOfItem('g34', choice.id));
     respOf(choice).pick = choice.answer;
-    respOf(choice).rpick = choice.reason.answer;
+    if(choice.reason){ respOf(choice).rpick = choice.reason.answer; }
     doAction('submit', null);
     if(!(state.answers[choice.id].done && state.answers[choice.id].ok)){
       out.errors.push('action submit correct path failed'); out.ok = false;
@@ -6478,8 +6946,10 @@ function selfTest(){
       out.errors.push('action wrong path did not show hint'); out.ok = false;
     }
     /* 도전 난이도: 1차 오답 → 즉시 해설 */
-    state.diffId = 'challenge'; state.answers = {}; state.fb = null;
-    respOf(choice).pick = (choice.answer + 1) % choice.options.length;
+    state.diffId = 'challenge'; syncTrackItems('challenge'); state.answers = {}; state.fb = null;
+    var chalChoice = firstChoiceItem('g34');
+    state.idx = Math.max(0, indexOfItem('g34', chalChoice.id));
+    respOf(chalChoice).pick = (chalChoice.answer + 1) % chalChoice.options.length;
     doAction('submit', null);
     if(!(state.fb && state.fb.kind === 'lesson')){
       out.errors.push('challenge first wrong did not go to lesson'); out.ok = false;
@@ -6611,7 +7081,6 @@ function selfTest(){
         } else {
           var cr4 = correctResp(it2);
           for(kk in cr4){ rr[kk] = cr4[kk]; }
-          if(it2.type === 'open'){ _el.value = cr4.text; }
           doAction('submit', null);
         }
       }
@@ -6636,7 +7105,7 @@ function selfTest(){
     if(!runB.promo){ out.errors.push('promo not offered at 100%'); out.ok = false; }
     out.samples.report = R('report-growth', viewReport);
     var diffBefore = state.diffId;
-    doAction('promo-up', fe({}));
+    doAction('promo-up', null);
     if(state.diffId === diffBefore){ out.errors.push('promo-up did not raise difficulty'); out.ok = false; }
     if(state.report.promoState !== 'up'){ out.errors.push('promo state not up'); out.ok = false; }
     R('report-promo-up', viewReport);
