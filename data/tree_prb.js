@@ -1181,7 +1181,7 @@ window.TE_BANKS['g34-solve'] = {
   },
   {
     id:'g34-solve-c18', axis:'solve', diff:'challenge', type:'park', kind:'동선 최적화',
-    title:'7시간에 여덟 기구 타기', scene:'playground',
+    title:'5시간에 여섯 기구 타기', scene:'playground',
     story:'놀이공원에서 5시간을 쓸 수 있습니다.\n점심 먹는 데 40분이 필요합니다.\n기구는 여섯 개 이상 타야 합니다.\n기다리는 시간이 긴 기구도 있습니다.',
     prompt:'5시간 안에 점심을 먹고 기구 6개를 타려면 무엇을 골라야 할까?',
     limit:300, lunch:40, minRides:6,
