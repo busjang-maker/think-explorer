@@ -130,6 +130,7 @@ window.TE_BANKS['g34-solve'] = {
   {
     id:'g34-solve-b07', axis:'solve', diff:'basic', type:'choice', kind:'길 고르기',
     title:'도서관에 가는 길', scene:'map',
+    sceneParams:{pins:[{x:48,y:128,label:'집'},{x:330,y:64,label:'도서관'}]},
     story:'집에서 도서관까지 세 길이 있어요.\n• A: 1.2km, 횡단보도 2개\n• B: 0.9km, 공사 중\n• C: 1.0km, 횡단보도 1개\n공사 중인 길은 지금 지나갈 수 없어요.',
     prompt:'가장 알맞은 길은?',
     options:[
@@ -279,6 +280,7 @@ window.TE_BANKS['g34-solve'] = {
   {
     id:'g34-solve-s04', axis:'solve', diff:'solid', type:'choice', kind:'표 보고 계획',
     title:'표를 보고 시간표 짜기', scene:'table',
+    sceneParams:{head:['시간','학원'],rows:[['10:00~11:30','수학'],['13:00~14:00','영어'],['15:00~16:00','태권도']],caption:'이동: 수학→영어 20분 · 영어→태권도 40분'},
     story:'토요일 학원 시간표예요.\n• 수학 10:00~11:30\n• 영어 13:00~14:00\n• 태권도 15:00~16:00\n집에서 수학 학원까지 30분, 수학에서 영어까지 20분, 영어에서 태권도까지 40분 걸려요.',
     prompt:'점심을 먹으려면 몇 분이 남을까?',
     options:[
@@ -355,6 +357,7 @@ window.TE_BANKS['g34-solve'] = {
   {
     id:'g34-solve-s08', axis:'solve', diff:'solid', type:'choice', kind:'최소 이동',
     title:'가장 짧게 도는 길', scene:'map',
+    sceneParams:{pins:[{x:48,y:128,label:'집'},{x:120,y:116,label:'은행'},{x:200,y:96,label:'마트'},{x:300,y:70,label:'우체국'}]},
     story:'집에서 은행, 마트, 우체국을 들렀다 집으로 돌아오려 해요.\n• 집→은행 400m\n• 은행→마트 200m\n• 마트→우체국 300m\n• 우체국→집 700m\n• 은행→우체국 600m\n• 마트→집 500m',
     prompt:'세 곳을 모두 들르는 가장 짧은 길은?',
     options:[
@@ -612,6 +615,7 @@ window.TE_BANKS['g34-solve'] = {
   {
     id:'g34-solve-c10', axis:'solve', diff:'challenge', type:'open', kind:'계획 세우기',
     title:'우리 반 체험 학습 계획', scene:'map',
+    sceneParams:{pins:[{x:110,y:120,label:'박물관'},{x:200,y:96,label:'수목원'},{x:300,y:70,label:'과학관'}]},
     prompt:'우리 반 30명이 체험 학습을 갑니다. 장소, 이동 방법, 예산, 준비물을 정하고 그렇게 정한 까닭을 써 봐.',
     story:'체험 학습 조건이 있어요.\n• 예산은 한 사람당 15,000원\n• 이동 시간은 1시간 이내\n• 비가 와도 할 수 있는 곳\n• 30명이 함께 할 수 있는 곳\n후보: 박물관(10,000원, 30분), 수목원(8,000원, 50분), 과학관(12,000원, 40분)',
     guides:['나는 ○○를 고른다. 왜냐하면…','예산은… 이동 시간은…'],
@@ -680,7 +684,7 @@ window.TE_BANKS['g34-solve'] = {
       { t:'1단계 · 걸린 시간', d:'10 + 25 + 5 = 40분이에요.',
         viz:{type:'bar', cap:40, unit:'분', rows:[{label:'기다림', v:10},{label:'버스', v:25},{label:'걷기', v:5}]} },
       { t:'2단계 · 도착 시각', d:'9시 40분 + 40분 = 10시 20분이에요.',
-        viz:{type:'numberline', min:40, max:70, step:5, marks:[{v:40,label:'9:40'},{v:60,label:'10:00'},{v:80,label:'10:20'}]} },
+        viz:{type:'numberline', min:40, max:90, step:10, marks:[{v:40,label:'9:40'},{v:60,label:'10:00'},{v:80,label:'10:20'}]} },
       { t:'3단계 · 확인', d:'약속보다 10분 일찍 도착해요.',
         viz:{type:'check', rows:[{t:'10시 20분', ok:true}]} }
     ]
@@ -747,6 +751,7 @@ window.TE_BANKS['g34-solve'] = {
   {
     id:'g34-solve-b17', axis:'solve', diff:'basic', type:'choice', kind:'길 고르기',
     title:'도서관에 가는 가장 짧은 길', scene:'map',
+    sceneParams:{pins:[{x:48,y:128,label:'집'},{x:140,y:112,label:'공원'},{x:225,y:96,label:'시장'},{x:330,y:64,label:'도서관'}]},
     story:'집에서 도서관까지 두 길이 있습니다.\n큰길은 500m이고 공원을 지나 300m 더 갑니다.\n골목길은 400m이고 시장을 지나 250m 더 갑니다.\n두 길 모두 걸어서 갑니다.',
     prompt:'더 짧은 길은 어느 쪽일까?',
     options:[
@@ -894,6 +899,7 @@ window.TE_BANKS['g34-solve'] = {
   {
     id:'g34-solve-s14', axis:'solve', diff:'solid', type:'choice', kind:'표 보고 계획',
     title:'도서관 프로그램 시간표', scene:'table',
+    sceneParams:{head:['프로그램','시간'],rows:[['그림책 읽기','10:00'],['만들기','11:00~12:30'],['영화 보기','13:00~14:40']],caption:'만들기 90분 · 영화 100분'},
     story:'도서관 특별 프로그램 시간표입니다.\n그림책 읽기 10시, 만들기 11시, 영화 보기 1시입니다.\n만들기는 90분, 영화는 100분 걸립니다.\n나는 만들기와 영화를 모두 듣고 싶습니다.',
     prompt:'만들기와 영화를 모두 들으려면 어떻게 해야 할까?',
     options:[

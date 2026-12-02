@@ -74,6 +74,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-b04', axis:'think', diff:'basic', type:'choice', kind:'규칙 찾기',
     title:'다음에는 무슨 색?', scene:'shapes',
+    sceneParams:{list:[{s:'circle',color:'#B3402F',label:'빨강'},{s:'circle',color:'#4B5FB0',label:'파랑'},{s:'circle',color:'#B3402F',label:'빨강'},{s:'circle',color:'#4B5FB0',label:'파랑'},{s:'circle',color:'#B3402F',label:'빨강'}]},
     story:'구슬을 규칙대로 놓았어요.\n빨강, 파랑, 빨강, 파랑, 빨강, …',
     prompt:'다음에 올 구슬 색은?',
     options:[
@@ -276,6 +277,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-s04', axis:'think', diff:'solid', type:'choice', kind:'규칙 찾기',
     title:'도형이 늘어나는 규칙', scene:'shapes',
+    sceneParams:{groups:[[{s:'circle',color:'#2E7D5B'}],[{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'}],[{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'}],[{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'}]],glabels:['1칸','2칸','3칸','4칸']},
     story:'첫째 칸에 동그라미 1개, 둘째 칸에 2개, 셋째 칸에 3개를 놓았어요.\n넷째 칸에는 4개를 놓았어요.',
     prompt:'다섯째 칸에는 동그라미를 몇 개 놓아야 할까?',
     options:[
@@ -295,6 +297,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-s05', axis:'think', diff:'solid', type:'choice', kind:'생활 속 규칙',
     title:'사흘마다 물을 주면?', scene:'calendar',
+    sceneParams:{month:'12월',start:1,marks:[1,4,7,10],caption:'물을 준 날: 1·4·7·10일'},
     story:'화분에 사흘마다 물을 주기로 했어요.\n12월 1일에 물을 주었어요.\n그다음에는 4일, 7일, 10일에 주었어요.',
     prompt:'다음에 물을 주는 날은?',
     options:[
@@ -433,6 +436,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-c02', axis:'think', diff:'challenge', type:'choice', kind:'두 조건',
     title:'빨간 것 중 가장 큰 것', scene:'shapes',
+    sceneParams:{list:[{s:'circle',color:'#B3402F',r:22,label:'빨강 큰'},{s:'circle',color:'#B3402F',r:12,label:'빨강 작은'},{s:'circle',color:'#4B5FB0',r:26,label:'파랑 큰'},{s:'circle',color:'#4B5FB0',r:16,label:'파랑'},{s:'circle',color:'#4B5FB0',r:12,label:'파랑'},{s:'circle',color:'#B8882E',r:16,label:'노랑'}]},
     story:'상자에 공이 여러 개 있어요.\n빨간 공 2개, 파란 공 3개, 노란 공 1개가 있어요.\n빨간 공은 큰 것과 작은 것이 하나씩 있어요.\n파란 공 중 가장 큰 공은 빨간 큰 공보다 커요.',
     prompt:'“빨간 공 중에서 가장 큰 공”을 고르면?',
     options:[
@@ -556,6 +560,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-c08', axis:'think', diff:'challenge', type:'choice', kind:'규칙 설명',
     title:'왜 3씩 커질까?', scene:'numberline',
+    sceneParams:{min:0,max:15,step:3,marks:[{v:3},{v:6},{v:9},{v:12}],caption:'상자별 구슬 수'},
     story:'구슬을 상자에 담았어요.\n첫 상자에 3개, 둘째에 6개, 셋째에 9개, 넷째에 12개를 담았어요.\n상자마다 3개씩 늘어났어요.',
     prompt:'다섯째 상자에 담을 구슬 수와 그 까닭으로 가장 알맞은 것은?',
     options:[
@@ -659,6 +664,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-b13', axis:'think', diff:'basic', type:'choice', kind:'규칙 찾기',
     title:'다음 무늬는 무엇일까?', scene:'shapes',
+    sceneParams:{list:[{s:'circle',color:'#D9534F',label:'빨강'},{s:'circle',color:'#D9534F',label:'빨강'},{s:'square',color:'#3B6FB6',label:'파랑'},{s:'circle',color:'#D9534F',label:'빨강'},{s:'circle',color:'#D9534F',label:'빨강'}]},
     story:'무늬가 이렇게 이어져요.\n빨간 동그라미, 빨간 동그라미, 파란 네모.\n빨간 동그라미, 빨간 동그라미, 파란 네모.\n같은 모양이 계속 되풀이돼요.',
     prompt:'다음에 올 모양은?',
     options:[
@@ -670,7 +676,7 @@ window.TE_BANKS['g12-think'] = {
       { t:'1단계 · 묶음 찾기', d:'빨강, 빨강, 파랑이 한 묶음이에요. 세 칸씩 되풀이돼요.',
         viz:{type:'flow', nodes:['빨강','빨강','파랑','빨강']} },
       { t:'2단계 · 자리 확인', d:'묶음의 마지막 칸 다음은 다시 묶음의 첫 칸이에요.',
-        viz:{type:'shapes', list:[{s:'circle',color:'#D9534F',label:'빨강'},{s:'circle',color:'#D9534F',label:'빨강'},{s:'rect',color:'#3B6FB6',label:'파랑'},{s:'circle',color:'#D9534F',label:'빨강'}]} },
+        viz:{type:'shapes', list:[{s:'circle',color:'#D9534F',label:'빨강'},{s:'circle',color:'#D9534F',label:'빨강'},{s:'square',color:'#3B6FB6',label:'파랑'},{s:'circle',color:'#D9534F',label:'빨강'}]} },
       { t:'3단계 · 확인', d:'빨강, 빨강 다음에는 파란 네모가 와요.',
         viz:{type:'check', rows:[{t:'다음은 파란 네모', ok:true}]} }
     ]
@@ -739,6 +745,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-b17', axis:'think', diff:'basic', type:'choice', kind:'수 세기',
     title:'사탕은 모두 몇 개일까?', scene:'graph',
+    sceneParams:{rows:[{label:'첫째',v:4},{label:'둘째',v:5},{label:'셋째',v:3}],cap:6,unit:'개'},
     story:'봉지 세 개에 사탕이 들어 있어요.\n첫째 봉지에는 4개, 둘째 봉지에는 5개가 있어요.\n셋째 봉지에는 3개가 들어 있어요.\n한 봉지에 10개씩 담으려고 해요.',
     prompt:'사탕은 모두 몇 개일까?',
     options:[
@@ -863,6 +870,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-s13', axis:'think', diff:'solid', type:'choice', kind:'규칙 찾기',
     title:'숫자가 커지는 규칙', scene:'numberline',
+    sceneParams:{min:0,max:14,step:2,marks:[{v:2},{v:4},{v:6},{v:8},{v:10}],caption:'2씩 커지는 수 카드'},
     story:'수 카드가 이렇게 놓여 있어요.\n2, 4, 6, 8, 10\n카드는 같은 크기만큼씩 커져요.\n다음에 놓을 카드는 무엇일까요?',
     prompt:'다음에 올 수로 알맞은 것은?',
     options:[
@@ -882,6 +890,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-s14', axis:'think', diff:'solid', type:'choice', kind:'생활 속 규칙',
     title:'일주일마다 물을 주면?', scene:'calendar',
+    sceneParams:{month:'12월',start:1,marks:[1],caption:'오늘(1일) 물을 주었어요'},
     story:'나는 화분에 일주일마다 한 번 물을 줘요.\n오늘은 12월 1일이고, 물을 주는 날이에요.\n다음에 물을 주는 날은 언제일까요?\n일주일은 7일이에요.',
     prompt:'다음에 물을 주는 날은?',
     options:[
@@ -1043,6 +1052,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-c12', axis:'think', diff:'challenge', type:'choice', kind:'두 조건',
     title:'파란 것 중 가장 작은 것', scene:'shapes',
+    sceneParams:{list:[{s:'circle',color:'#D9534F',r:24,label:'빨강 큰'},{s:'circle',color:'#D9534F',r:12,label:'빨강 작은'},{s:'circle',color:'#3B6FB6',r:24,label:'파랑 큰'},{s:'circle',color:'#3B6FB6',r:12,label:'파랑 작은'},{s:'circle',color:'#B8882E',r:17,label:'노랑'}]},
     story:'상자에 공이 다섯 개 있어요.\n빨간 큰 공, 빨간 작은 공이 있어요.\n파란 큰 공, 파란 작은 공이 있어요.\n노란 보통 공도 하나 있어요.',
     prompt:'파란이면서 가장 작은 공은?',
     options:[
@@ -1170,6 +1180,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-c18', axis:'think', diff:'challenge', type:'choice', kind:'규칙 설명',
     title:'도형이 늘어나는 규칙을 말로', scene:'shapes',
+    sceneParams:{groups:[[{s:'circle',color:'#2E7D5B'}],[{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'}],[{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'}],[{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'}]],glabels:['1칸','2칸','3칸','4칸']},
     story:'도형이 이렇게 늘어놓여 있어요.\n첫째 칸에는 동그라미 1개, 둘째 칸에는 3개, 셋째 칸에는 5개가 있어요.\n넷째 칸에는 7개가 있어요.\n규칙을 말로 설명하려고 해요.',
     prompt:'이 규칙을 가장 잘 설명한 것은?',
     options:[
@@ -1191,6 +1202,7 @@ window.TE_BANKS['g12-think'] = {
   {
     id:'g12-think-c19', axis:'think', diff:'challenge', type:'choice', kind:'다른 눈으로',
     title:'지도 위에서 본 우리 동네', scene:'map',
+    sceneParams:{pins:[{x:50,y:128,label:'집'},{x:130,y:112,label:'학교'},{x:215,y:94,label:'공원'},{x:310,y:64,label:'도서관'}]},
     story:'집 앞길은 학교로 이어져요.\n학교 뒤에는 공원이 있어요.\n공원 옆에는 도서관이 있어요.\n지도에서는 학교가 집과 도서관 사이에 있어요.',
     prompt:'지도에서 본 모습으로 가장 알맞은 것은?',
     options:[

@@ -74,6 +74,7 @@ window.TE_BANKS['g56-think'] = {
   {
     id:'g56-think-b04', axis:'think', diff:'basic', type:'choice', kind:'규칙 찾기',
     title:'다음 수를 찾아라', scene:'numberline',
+    sceneParams:{min:0,max:30,step:5,marks:[{v:2},{v:6},{v:12},{v:20}],caption:'2, 6, 12, 20, …'},
     story:'2, 6, 12, 20, …\n차이를 계산해 보니 4, 6, 8이었다.',
     prompt:'다음에 올 수는?',
     options:[
@@ -111,7 +112,7 @@ window.TE_BANKS['g56-think'] = {
   },
   {
     id:'g56-think-b06', axis:'think', diff:'basic', type:'choice', kind:'비교 판단',
-    title:'어느 계획이 더 나을까?', scene:'calendar',
+    title:'어느 계획이 더 나을까?', scene:'library',
     story:'시험 공부 계획을 두 가지 세웠다.\n• A: 매일 30분씩 10일\n• B: 시험 전날 5시간 한 번에\n두 계획의 총 공부 시간은 5시간으로 같다.',
     prompt:'일반적으로 더 나은 계획과 그 까닭은?',
     options:[
@@ -300,7 +301,7 @@ window.TE_BANKS['g56-think'] = {
   },
   {
     id:'g56-think-s05', axis:'think', diff:'solid', type:'choice', kind:'거꾸로 추리',
-    title:'나이를 맞혀 봐', scene:'calendar',
+    title:'나이를 맞혀 봐', scene:'classroom',
     story:'지안이의 나이에 3을 곱하고 6을 더했더니 30이 되었다.',
     prompt:'지안이의 나이는?',
     options:[
@@ -650,7 +651,7 @@ window.TE_BANKS['g56-think'] = {
   },
   {
     id:'g56-think-b12', axis:'think', diff:'basic', type:'choice', kind:'필요와 충분',
-    title:'시계가 있으면 시간을 알 수 있을까?', scene:'calendar',
+    title:'시계가 있으면 시간을 알 수 있을까?', scene:'classroom',
     story:'“시계가 있으면 지금 시간을 알 수 있다.”\n이 말에서 시계는 시간을 아는 데 필요한 것일까요, 충분한 것일까요?\n시계가 고장 나 있으면 시간을 알 수 없습니다.\n시계가 잘 가고 있으면 시간을 알 수 있습니다.',
     prompt:'이 말에 대한 설명으로 가장 알맞은 것은?',
     options:[
@@ -693,6 +694,7 @@ window.TE_BANKS['g56-think'] = {
   {
     id:'g56-think-b14', axis:'think', diff:'basic', type:'choice', kind:'규칙 찾기',
     title:'규칙이 두 개 겹칠 때', scene:'shapes',
+    sceneParams:{list:[{s:'circle',color:'#D9534F',label:'1'},{s:'square',color:'#3B6FB6',label:'2'},{s:'tri',color:'#D9534F',label:'3'},{s:'circle',color:'#3B6FB6',label:'4'},{s:'square',color:'#D9534F',label:'5'},{s:'tri',color:'#3B6FB6',label:'6'}]},
     story:'도형이 이렇게 놓여 있습니다.\n1번은 빨간 동그라미, 2번은 파란 네모, 3번은 빨간 세모입니다.\n4번은 파란 동그라미, 5번은 빨간 네모, 6번은 파란 세모입니다.\n색과 모양이 각각 따로 돌아가고 있습니다.',
     prompt:'7번 도형으로 알맞은 것은?',
     options:[
@@ -706,7 +708,7 @@ window.TE_BANKS['g56-think'] = {
       { t:'1단계 · 색의 규칙', d:'빨강, 파랑, 빨강, 파랑… 두 개씩 되풀이돼요.',
         viz:{type:'flow', nodes:['빨강','파랑','빨강','파랑']} },
       { t:'2단계 · 모양의 규칙', d:'동그라미, 네모, 세모가 세 개씩 되풀이돼요.',
-        viz:{type:'shapes', list:[{s:'circle',color:'#D9534F',label:'1'},{s:'rect',color:'#3B6FB6',label:'2'},{s:'tri',color:'#D9534F',label:'3'}]} },
+        viz:{type:'shapes', list:[{s:'circle',color:'#D9534F',label:'1'},{s:'square',color:'#3B6FB6',label:'2'},{s:'tri',color:'#D9534F',label:'3'}]} },
       { t:'3단계 · 확인', d:'7번은 색이 빨강이고 모양은 동그라미예요.',
         viz:{type:'check', rows:[{t:'빨간 동그라미', ok:true}]} }
     ]
@@ -924,6 +926,7 @@ window.TE_BANKS['g56-think'] = {
   {
     id:'g56-think-s15', axis:'think', diff:'solid', type:'choice', kind:'거꾸로 추리',
     title:'날짜를 거꾸로 계산하면', scene:'calendar',
+    sceneParams:{month:'12월',start:1,marks:[7,10],caption:'10일에서 거꾸로 계산해요'},
     story:'어떤 날에서 3일 뒤가 12월 10일입니다.\n그날부터 2주 뒤에 행사가 있습니다.\n나는 행사 날짜를 알아내려고 합니다.\n12월은 31일까지 있습니다.',
     prompt:'행사는 며칠일까?',
     options:[
@@ -1022,6 +1025,7 @@ window.TE_BANKS['g56-think'] = {
   {
     id:'g56-think-s20', axis:'think', diff:'solid', type:'choice', kind:'확률 판단',
     title:'주사위와 카드', scene:'table',
+    sceneParams:{head:['카드','장수'],rows:[['빨간 카드','3장'],['파란 카드','7장']],caption:'카드는 모두 10장'},
     story:'주사위를 한 번 던집니다.\n카드 더미에는 빨간 카드 3장, 파란 카드 7장이 있습니다.\n주사위는 1부터 6까지 나옵니다.\n카드는 한 장만 뽑습니다.',
     prompt:'두 사건의 가능성을 바르게 비교한 것은?',
     options:[
@@ -1149,7 +1153,7 @@ window.TE_BANKS['g56-think'] = {
   },
   {
     id:'g56-think-c16', axis:'think', diff:'challenge', type:'choice', kind:'조건 배치',
-    title:'시간표를 짜 보자', scene:'calendar',
+    title:'시간표를 짜 보자', scene:'classroom',
     story:'수업은 국어, 수학, 과학, 체육 네 개입니다.\n체육은 하루 중 마지막에 합니다.\n수학은 국어 바로 다음에 합니다.\n과학은 첫 시간이 아닙니다.',
     prompt:'첫 시간에 올 수 있는 수업은?',
     options:[

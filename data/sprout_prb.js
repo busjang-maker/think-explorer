@@ -110,6 +110,7 @@ window.TE_BANKS['g12-solve'] = {
   {
     id:'g12-solve-b06', axis:'solve', diff:'basic', type:'choice', kind:'가까운 길',
     title:'도서관에 빨리 가려면', scene:'map',
+    sceneParams:{pins:[{x:52,y:128,label:'집'},{x:330,y:62,label:'도서관'}]},
     story:'집에서 도서관까지 두 길이 있어요.\n큰길은 900m지만 횡단보도가 두 번 있어요.\n골목길은 700m이고 신호등이 없어요.\n오늘은 비가 와서 큰길이 미끄러워요.',
     prompt:'도서관에 가는 길로 가장 알맞은 것은?',
     options:[
@@ -356,6 +357,7 @@ window.TE_BANKS['g12-solve'] = {
   {
     id:'g12-solve-s08', axis:'solve', diff:'solid', type:'choice', kind:'거리 계산',
     title:'왕복 거리는?', scene:'map',
+    sceneParams:{pins:[{x:48,y:128,label:'집'},{x:165,y:104,label:'학교'},{x:300,y:70,label:'문구점'}]},
     story:'집에서 학교까지 600m예요.\n학교에서 문구점까지 200m예요.\n나는 집에서 학교에 갔다가 문구점에 들렀다가 다시 집으로 와요.',
     prompt:'모두 몇 m를 걷게 될까?',
     options:[
@@ -409,7 +411,7 @@ window.TE_BANKS['g12-solve'] = {
     hint:'두 가지를 고르면 시간이 넘치지 않는지 더해 봐.',
     explain:[
       { t:'1단계 · 시간 더하기', d:'책 30 + 그림 25 = 55분이라 50분을 넘어요.',
-        viz:{type:'bar', cap:50, unit:'분', rows:[{label:'책+그림', v:55},{label:'보드게임+그림', v:65}]} },
+        viz:{type:'bar', cap:70, unit:'분', rows:[{label:'책+그림', v:55},{label:'보드게임+그림', v:65}]} },
       { t:'2단계 · 들어오는 계획', d:'책 읽기 30분은 50분 안에 들어와요. 보드게임 40분도 가능해요.',
         viz:{type:'check', rows:[{t:'책 30분 → 가능', ok:true},{t:'보드게임 40분 → 가능', ok:true}]} },
       { t:'3단계 · 확인', d:'두 가지를 넣으면 넘치니 한 가지를 고르거나 시간을 줄여야 해요.',
@@ -506,6 +508,7 @@ window.TE_BANKS['g12-solve'] = {
   {
     id:'g12-solve-c05', axis:'solve', diff:'challenge', type:'choice', kind:'자료 보고 고르기',
     title:'가장 빠른 길을 골라 봐', scene:'map',
+    sceneParams:{pins:[{x:48,y:128,label:'집'},{x:335,y:64,label:'학교'}]},
     story:'집에서 학교까지 네 가지 길이 있어요.\n• A: 900m, 신호등 3개\n• B: 700m, 신호등 1개, 공사 중\n• C: 800m, 신호등 2개, 그늘 없음\n• D: 1,000m, 신호등 0개\n오늘은 공사 중인 길이 막혀 있고, 해가 아주 강해요.',
     prompt:'오늘 가장 알맞은 길은?',
     options:[
@@ -610,6 +613,7 @@ window.TE_BANKS['g12-solve'] = {
   {
     id:'g12-solve-c10', axis:'solve', diff:'challenge', type:'open', kind:'계획 세우기',
     title:'나만의 주말 계획', scene:'calendar',
+    sceneParams:{month:'12월',start:1,marks:[5],caption:'토요일 하루를 계획해 봐'},
     prompt:'토요일 하루를 계획해 봐. 꼭 해야 하는 일과 하고 싶은 일을 나누고, 시간을 어떻게 쓸지 써 봐.',
     story:'토요일에는 해야 하는 일이 있어요.\n• 숙제 1시간\n• 방 청소 30분\n• 가족과 저녁 식사 1시간\n하고 싶은 일은 자전거 타기, 책 읽기, 친구 만나기예요.\n하루는 24시간이지만 자는 시간 9시간을 빼면 15시간이에요.',
     guides:['오전에는 숙제와 청소를 하고, 오후에는…','자전거 타기는 2시간, 책 읽기는 1시간…'],
@@ -703,6 +707,7 @@ window.TE_BANKS['g12-solve'] = {
   {
     id:'g12-solve-b15', axis:'solve', diff:'basic', type:'choice', kind:'가까운 길',
     title:'가장 짧은 길은?', scene:'map',
+    sceneParams:{pins:[{x:48,y:128,label:'집'},{x:180,y:98,label:'공원'},{x:330,y:62,label:'도서관'}]},
     story:'집에서 도서관까지 길이 세 개 있어요.\n큰길은 800m예요.\n공원길은 600m예요.\n골목길은 700m예요.\n오늘은 세 길 모두 걸을 수 있어요.',
     prompt:'가장 짧은 길은?',
     options:[
@@ -943,6 +948,7 @@ window.TE_BANKS['g12-solve'] = {
   {
     id:'g12-solve-s17', axis:'solve', diff:'solid', type:'choice', kind:'거리 계산',
     title:'왕복 거리는 몇 m?', scene:'map',
+    sceneParams:{pins:[{x:48,y:128,label:'집'},{x:175,y:102,label:'공원'},{x:320,y:66,label:'도서관'}]},
     story:'집에서 공원까지 400m예요.\n공원에서 도서관까지 300m예요.\n나는 집에서 공원을 지나 도서관에 갔다가\n같은 길로 집에 돌아올 거예요.',
     prompt:'모두 몇 m를 걷게 될까?',
     options:[
@@ -1069,6 +1075,7 @@ window.TE_BANKS['g12-solve'] = {
   {
     id:'g12-solve-c13', axis:'solve', diff:'challenge', type:'choice', kind:'최소 이동',
     title:'어느 쪽을 먼저 들를까?', scene:'map',
+    sceneParams:{pins:[{x:46,y:128,label:'은행'},{x:130,y:118,label:'우체국'},{x:225,y:96,label:'약국'},{x:330,y:64,label:'집'}]},
     story:'은행에서 나와 우체국과 약국을 들른 뒤 집에 가요.\n은행-우체국 200m, 우체국-약국 250m, 약국-집 400m예요.\n은행-약국은 500m, 우체국-집은 450m예요.\n세 곳을 모두 들러야 해요.',
     prompt:'집에 가장 가까운 길은?',
     options:[
@@ -1133,6 +1140,7 @@ window.TE_BANKS['g12-solve'] = {
   {
     id:'g12-solve-c16', axis:'solve', diff:'challenge', type:'choice', kind:'일정 겹침',
     title:'피아노와 축구, 둘 다 갈 수 있을까?', scene:'calendar',
+    sceneParams:{month:'12월',start:1,marks:[5],caption:'토요일 오후 일정'},
     story:'토요일에 피아노 교습이 4시부터 5시까지 있어요.\n축구 경기는 4시 30분부터 6시까지예요.\n두 곳은 걸어서 15분 거리예요.\n나는 둘 다 가고 싶어요.',
     prompt:'이 글에서 알 수 있는 것은?',
     options:[
@@ -1220,6 +1228,7 @@ window.TE_BANKS['g12-solve'] = {
   {
     id:'g12-solve-c20', axis:'solve', diff:'challenge', type:'open', kind:'계획 세우기',
     title:'겨울 방학 하루 계획', scene:'calendar',
+    sceneParams:{month:'12월',start:1,marks:[],caption:'겨울 방학 하루'},
     prompt:'겨울 방학 하루를 계획해 봐. 아침·점심·저녁에 무엇을 할지와 왜 그렇게 정했는지 써 봐.',
     story:'방학 동안 지켜야 할 것이 있어요.\n숙제는 하루 40분, 책 읽기는 30분이에요.\n눈이 오면 밖에서 놀고 싶어요.\n엄마는 저녁 7시까지는 집에 있으라고 하셨어요.',
     guides:['“아침에는 ○○을 할 거예요. 왜냐하면…”','“눈이 오면 계획을 이렇게 바꿀 거예요.”'],

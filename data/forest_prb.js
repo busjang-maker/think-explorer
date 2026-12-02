@@ -130,6 +130,7 @@ window.TE_BANKS['g56-solve'] = {
   {
     id:'g56-solve-b07', axis:'solve', diff:'basic', type:'choice', kind:'최단 경로',
     title:'가장 짧은 길', scene:'map',
+    sceneParams:{pins:[{x:48,y:128,label:'집'},{x:120,y:118,label:'공원'},{x:185,y:100,label:'은행'},{x:255,y:92,label:'시장'},{x:335,y:64,label:'학교'}]},
     story:'집에서 학교까지 길이 여러 개 있어요.\n• 집→공원 300m, 공원→학교 600m\n• 집→은행 400m, 은행→학교 400m\n• 집→시장 700m, 시장→학교 200m',
     prompt:'가장 짧은 길은?',
     options:[
@@ -280,6 +281,7 @@ window.TE_BANKS['g56-solve'] = {
   {
     id:'g56-solve-s04', axis:'solve', diff:'solid', type:'choice', kind:'일정 짜기',
     title:'오후 일정을 짜 봐', scene:'calendar',
+    sceneParams:{month:'12월',start:1,marks:[],caption:'오후 3시부터의 일정'},
     story:'오후에 세 가지 일이 있어요.\n• 은행: 30분, 5시 전까지\n• 도서관: 40분, 6시 전까지\n• 친구 만나기: 60분, 4시 반까지\n지금은 3시이고, 각 장소 사이 이동은 15분이에요.',
     prompt:'세 가지를 모두 할 수 있는 순서는?',
     options:[
@@ -360,6 +362,7 @@ window.TE_BANKS['g56-solve'] = {
   {
     id:'g56-solve-s08', axis:'solve', diff:'solid', type:'choice', kind:'표로 고르기',
     title:'어느 자전거를 살까?', scene:'table',
+    sceneParams:{head:['자전거','가격','무게','기어'],rows:[['A','120,000원','14kg','6단'],['B','160,000원','11kg','21단'],['C','200,000원','9kg','21단']],caption:'예산 170,000원 · 언덕이 많은 동네'},
     story:'자전거 세 대를 비교했어요.\n• A: 120,000원, 무게 14kg, 기어 6단\n• B: 160,000원, 무게 11kg, 기어 21단\n• C: 200,000원, 무게 9kg, 기어 21단\n예산은 170,000원이고, 언덕이 많은 동네에 살아요.',
     prompt:'가장 알맞은 자전거는?',
     options:[
@@ -618,6 +621,7 @@ window.TE_BANKS['g56-solve'] = {
   {
     id:'g56-solve-c10', axis:'solve', diff:'challenge', type:'open', kind:'계획서 쓰기',
     title:'우리 동네 문제 해결 계획', scene:'map',
+    sceneParams:{pins:[{x:100,y:120,label:'놀이터'},{x:200,y:96,label:'가로등'},{x:300,y:70,label:'분리배출'}]},
     prompt:'우리 동네의 한 가지 문제를 골라, 원인과 해결 방법, 필요한 사람과 비용을 정리한 계획을 써 봐.',
     story:'동네 문제 후보예요.\n• 놀이터 시설이 낡아 위험해요.\n• 저녁에 가로등이 어두워요.\n• 분리배출 장소가 지저분해요.\n예산은 100만 원이고, 주민과 학교가 함께 할 수 있어요.',
     guides:['문제: … 원인: …','해결 방법: …','필요한 사람: … 예상 비용: …'],
@@ -675,6 +679,7 @@ window.TE_BANKS['g56-solve'] = {
   {
     id:'g56-solve-b13', axis:'solve', diff:'basic', type:'choice', kind:'시간 계산',
     title:'모두 몇 분이 걸릴까?', scene:'map',
+    sceneParams:{pins:[{x:48,y:128,label:'집'},{x:150,y:112,label:'정류장'},{x:300,y:70,label:'학교'}]},
     story:'집에서 버스 정류장까지 15분 걸립니다.\n버스로 25분, 내려서 학교까지 10분 걸립니다.\n나는 8시까지 학교에 도착해야 합니다.\n지금은 7시입니다.',
     prompt:'모두 몇 분이 걸리고, 몇 분이 남을까?',
     options:[
@@ -756,6 +761,7 @@ window.TE_BANKS['g56-solve'] = {
   {
     id:'g56-solve-b17', axis:'solve', diff:'basic', type:'choice', kind:'최단 경로',
     title:'무거운 가방, 어느 길로 갈까?', scene:'map',
+    sceneParams:{pins:[{x:48,y:128,label:'집'},{x:190,y:96,label:'공원'},{x:330,y:64,label:'도서관'}]},
     story:'집에서 도서관까지 세 길이 있습니다.\n큰길은 1.2km입니다.\n공원길은 0.9km이지만 계단이 많습니다.\n골목길은 1.0km이고 신호등이 두 개 있습니다.\n나는 무거운 가방을 들고 있습니다.',
     prompt:'가장 알맞은 길은?',
     options:[
@@ -899,6 +905,7 @@ window.TE_BANKS['g56-solve'] = {
   {
     id:'g56-solve-s14', axis:'solve', diff:'solid', type:'choice', kind:'표로 계획',
     title:'방과 후 시간표 짜기', scene:'table',
+    sceneParams:{head:['활동','요일','시간'],rows:[['피아노','화·목','3시 60분'],['축구','월·수','4시 90분'],['미술','금','3시 120분']],caption:'집에서 학원까지 20분'},
     story:'방과 후 활동 표입니다.\n피아노 화·목 3시 60분, 축구 월·수 4시 90분, 미술 금 3시 120분입니다.\n나는 피아노와 미술을 모두 배우고 싶습니다.\n집에서 학원까지 20분 걸립니다.',
     prompt:'두 활동을 모두 들으려면 어떻게 해야 할까?',
     options:[
@@ -980,6 +987,7 @@ window.TE_BANKS['g56-solve'] = {
   {
     id:'g56-solve-s18', axis:'solve', diff:'solid', type:'choice', kind:'최소 이동',
     title:'배달 경로를 정해 봐', scene:'map',
+    sceneParams:{pins:[{x:40,y:128,label:'가게'},{x:100,y:112,label:'A'},{x:170,y:94,label:'B'},{x:250,y:118,label:'C'}]},
     story:'가게에서 세 집에 물건을 배달합니다.\nA집까지 300m, B집까지 500m, C집까지 400m입니다.\nA와 B 사이는 200m, B와 C 사이는 150m입니다.\n배달을 마치면 가게로 돌아와야 합니다.',
     prompt:'가장 짧게 도는 경로는?',
     options:[
@@ -1242,6 +1250,7 @@ window.TE_BANKS['g56-solve'] = {
   {
     id:'g56-solve-c20', axis:'solve', diff:'challenge', type:'open', kind:'계획서 쓰기',
     title:'우리 동네 문제 해결 계획서', scene:'map',
+    sceneParams:{pins:[{x:90,y:128,label:'횡단보도'},{x:200,y:96,label:'주민센터'},{x:310,y:68,label:'학교'}]},
     prompt:'우리 동네 문제 하나를 골라 해결 계획서를 써 봐. 문제, 까닭, 할 일, 필요한 사람과 돈, 예상되는 어려움을 모두 넣어 봐.',
     story:'우리 동네 횡단보도는 신호가 짧아 아이들이 뛰어 건넙니다.\n주민센터는 신호 시간을 늘리는 일을 맡습니다.\n예산은 한 해 동안 나누어 씁니다.\n주민 의견을 모으는 절차가 필요합니다.',
     guides:['“문제는 ○○입니다. 왜냐하면 …”','“할 일은 ○○이고, 필요한 사람은 ○○입니다.”'],

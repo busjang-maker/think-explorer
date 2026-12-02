@@ -77,6 +77,7 @@ window.TE_BANKS['g34-think'] = {
   {
     id:'g34-think-b04', axis:'think', diff:'basic', type:'choice', kind:'규칙 찾기',
     title:'숫자의 규칙', scene:'numberline',
+    sceneParams:{min:0,max:32,step:4,marks:[{v:2},{v:4},{v:8},{v:16}],caption:'2, 4, 8, 16, …'},
     story:'현수가 수 카드를 늘어놓았다.\n2, 4, 8, 16, …\n카드를 하나씩 넘길 때마다 앞의 수를 두 배로 만들었다.',
     prompt:'다음에 올 수는?',
     options:[
@@ -304,6 +305,7 @@ window.TE_BANKS['g34-think'] = {
   {
     id:'g34-think-s05', axis:'think', diff:'solid', type:'choice', kind:'규칙 설명',
     title:'규칙을 말로 설명하면', scene:'shapes',
+    sceneParams:{groups:[[{s:'circle',color:'#2E7D5B'}],[{s:'square',color:'#4B5FB0'},{s:'square',color:'#4B5FB0'}],[{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'},{s:'circle',color:'#2E7D5B'}],[{s:'square',color:'#4B5FB0'},{s:'square',color:'#4B5FB0'},{s:'square',color:'#4B5FB0'},{s:'square',color:'#4B5FB0'}]],glabels:['1차','2차','3차','4차']},
     story:'도형을 규칙대로 놓았다.\n동그라미 1개, 네모 2개, 동그라미 3개, 네모 4개, …',
     prompt:'이 규칙을 가장 잘 설명한 것은?',
     options:[
@@ -404,6 +406,7 @@ window.TE_BANKS['g34-think'] = {
   {
     id:'g34-think-s10', axis:'think', diff:'solid', type:'choice', kind:'논리 퍼즐',
     title:'누가 어떤 색을 좋아할까?', scene:'shapes',
+    sceneParams:{list:[{s:'circle',color:'#D9534F',label:'빨강'},{s:'circle',color:'#3B6FB6',label:'파랑'},{s:'circle',color:'#2E7D5B',label:'초록'}]},
     story:'세 친구가 좋아하는 색은 빨강, 파랑, 초록이다.\n• 가온이는 파랑을 좋아하지 않는다.\n• 하람이는 빨강도 파랑도 좋아하지 않는다.\n• 지안이는 초록을 좋아하지 않는다.',
     prompt:'가온이가 좋아하는 색은?',
     options:[
@@ -505,6 +508,7 @@ window.TE_BANKS['g34-think'] = {
   {
     id:'g34-think-c05', axis:'think', diff:'challenge', type:'choice', kind:'거꾸로 추리',
     title:'처음 수를 찾아라', scene:'numberline',
+    sceneParams:{min:0,max:20,step:5,marks:[],caption:'거꾸로 되짚어 보기'},
     story:'어떤 수에 3을 더하고, 그 결과를 2배로 했더니 20이 되었다.',
     prompt:'처음 수는 얼마일까?',
     options:[
@@ -580,14 +584,14 @@ window.TE_BANKS['g34-think'] = {
       { t:'1단계 · 원래 근거', d:'주장은 “아침 운동 → 집중력 향상”을 근거로 해요.',
         viz:{type:'flow', nodes:['아침 운동','집중력 향상']} },
       { t:'2단계 · 조사 결과', d:'운동한 반과 안 한 반의 집중도가 거의 같았어요.',
-        viz:{type:'bar', cap:100, unit:'%', rows:[{label:'운동 반', v:70},{label:'안 한 반', v:69}]} },
+        viz:{type:'check', rows:[{t:'운동 반 집중도 ≈ 안 한 반 집중도', ok:true},{t:'차이가 거의 없음', ok:true}]} },
       { t:'3단계 · 확인', d:'근거가 약해져 주장도 힘을 잃어요.',
         viz:{type:'check', rows:[{t:'근거 약화', ok:true}]} }
     ]
   },
   {
     id:'g34-think-c09', axis:'think', diff:'challenge', type:'choice', kind:'사고 실험',
-    title:'만약 하루가 30시간이 된다면?', scene:'calendar',
+    title:'만약 하루가 30시간이 된다면?', scene:'classroom',
     story:'마을에 하루가 30시간이 되는 마법이 걸렸다.\n사람들은 잠을 10시간 자고, 학교는 6시간, 밥 먹는 시간은 그대로다.\n해는 15시간 동안 떠 있다.',
     prompt:'이때 가장 먼저 달라질 일은?',
     options:[
@@ -691,6 +695,7 @@ window.TE_BANKS['g34-think'] = {
   {
     id:'g34-think-b14', axis:'think', diff:'basic', type:'choice', kind:'규칙 찾기',
     title:'성냥개비가 늘어나는 규칙', scene:'shapes',
+    sceneParams:{groups:[[{s:'square',color:'#B8882E'}],[{s:'square',color:'#B8882E'},{s:'square',color:'#B8882E'}],[{s:'square',color:'#B8882E'},{s:'square',color:'#B8882E'},{s:'square',color:'#B8882E'}]],glabels:['1개','2개','3개']},
     story:'정사각형을 한 줄로 이어 만듭니다.\n한 개를 만들 때 성냥개비 4개가 필요합니다.\n두 개를 이어 만들면 7개가 필요합니다.\n세 개를 이으면 10개가 필요합니다.',
     prompt:'네 개를 이어 만들 때 필요한 성냥개비는?',
     options:[
@@ -710,6 +715,7 @@ window.TE_BANKS['g34-think'] = {
   {
     id:'g34-think-b15', axis:'think', diff:'basic', type:'choice', kind:'비교하기',
     title:'어느 계획이 더 좋을까?', scene:'calendar',
+    sceneParams:{month:'12월',start:1,marks:[5],caption:'토요일에 할 세 가지 일'},
     story:'토요일에 할 일이 세 가지 있습니다.\n빨래 돕기 30분, 독서 40분, 친구와 놀기 2시간입니다.\n계획 하나는 놀기를 먼저 하고 나머지를 저녁에 합니다.\n다른 계획은 빨래와 독서를 아침에 끝내고 놀기를 합니다.',
     prompt:'두 계획을 견줄 때 알맞은 말은?',
     options:[
@@ -901,6 +907,7 @@ window.TE_BANKS['g34-think'] = {
   {
     id:'g34-think-s14', axis:'think', diff:'solid', type:'choice', kind:'두 조건',
     title:'두 조건에 맞는 자전거', scene:'table',
+    sceneParams:{head:['자전거','바퀴','무게'],rows:[['A','18인치','11kg'],['B','22인치','8kg'],['C','20인치','8.5kg'],['D','24인치','7kg']]},
     story:'자전거를 고르려고 합니다.\n조건은 “바퀴가 20인치 이하”이고 “무게가 9kg 이하”입니다.\nA는 18인치 11kg, B는 22인치 8kg입니다.\nC는 20인치 8.5kg, D는 24인치 7kg입니다.',
     prompt:'두 조건을 모두 만족하는 자전거는?',
     options:[
@@ -920,6 +927,7 @@ window.TE_BANKS['g34-think'] = {
   {
     id:'g34-think-s15', axis:'think', diff:'solid', type:'choice', kind:'규칙 설명',
     title:'3, 6, 12, 24의 규칙', scene:'numberline',
+    sceneParams:{min:0,max:48,step:6,marks:[{v:3},{v:6},{v:12},{v:24},{v:48}],caption:'3, 6, 12, 24, 48'},
     story:'수가 이렇게 놓여 있습니다.\n3, 6, 12, 24, 48\n규칙을 친구에게 설명하려고 합니다.\n친구는 “3씩 커지는 거야?”라고 물었습니다.',
     prompt:'이 규칙을 가장 정확히 설명한 것은?',
     options:[
@@ -1123,6 +1131,7 @@ window.TE_BANKS['g34-think'] = {
   {
     id:'g34-think-c15', axis:'think', diff:'challenge', type:'choice', kind:'거꾸로 추리',
     title:'4를 더하고 2를 곱했더니', scene:'numberline',
+    sceneParams:{min:0,max:20,step:5,marks:[],caption:'거꾸로 계산해 보기'},
     story:'어떤 수에 4를 더했습니다.\n그 결과에 2를 곱했습니다.\n마지막 결과는 20이었습니다.\n처음 수를 거꾸로 계산하려고 합니다.',
     prompt:'처음 수는 얼마일까?',
     options:[
@@ -1163,6 +1172,7 @@ window.TE_BANKS['g34-think'] = {
   {
     id:'g34-think-c17', axis:'think', diff:'challenge', type:'choice', kind:'확률 직관',
     title:'주머니에서 공을 꺼낸다면', scene:'shapes',
+    sceneParams:{list:[{s:'circle',color:'#D9534F'},{s:'circle',color:'#D9534F'},{s:'circle',color:'#D9534F'},{s:'circle',color:'#D9534F'},{s:'circle',color:'#D9534F'},{s:'circle',color:'#D9534F'},{s:'circle',color:'#D9534F'},{s:'circle',color:'#3B6FB6'},{s:'circle',color:'#3B6FB6'},{s:'circle',color:'#B8882E'}]},
     story:'주머니에 공이 열 개 들어 있습니다.\n빨간 공이 일곱 개, 파란 공이 두 개, 노란 공이 한 개입니다.\n보지 않고 하나를 꺼냅니다.\n색은 꺼낸 뒤에 확인합니다.',
     prompt:'가장 나올 가능성이 큰 공은?',
     options:[
@@ -1224,6 +1234,7 @@ window.TE_BANKS['g34-think'] = {
   {
     id:'g34-think-c20', axis:'think', diff:'challenge', type:'open', kind:'생각 쓰기',
     title:'우리 동네 문제를 바꾼다면', scene:'map',
+    sceneParams:{pins:[{x:70,y:128,label:'우리 집'},{x:190,y:96,label:'공원'},{x:310,y:66,label:'가게'}]},
     prompt:'우리 동네에서 바꾸고 싶은 문제 하나를 정해, 그 문제가 생긴 까닭과 해결 방법을 써 봐. 해결 방법이 생길 문제점도 한 가지 써 봐.',
     guides:['“우리 동네에서는 ○○ 문제가 있어요. 왜냐하면…”','“이 방법을 쓰면 ○○라는 점이 걱정돼요.”'],
     min:25, placeholder:'예: 우리 동네에는 저녁에 놀이터 불이 꺼져 아이들이 놀 곳이 없어요. 왜냐하면 가로등이 적기 때문이에요. 가로등을 늘리면 전기를 더 쓰게 되는 점이 걱정돼요.',

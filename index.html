@@ -971,7 +971,7 @@ textarea.pCode{font-family:ui-monospace,"Menlo","Consolas",monospace;font-size:.
 var ENTRY_CODE = '5883';           /* 판매용 입장 코드 — 여기 한 곳만 바꾸면 됨 */
 var STORE_KEY  = 'think_explorer_v4';
 var STORE_KEY_OLD = 'eduapp_v3';   /* v3 기록이 있으면 학습 통계만 한 번 이어받음 */
-var APP_VERSION = 'v4.1';
+var APP_VERSION = 'v4.1.1';
 
 var AXES = {
   lit:   { id:'lit',   name:'문해력',     icon:'📖', color:'#2E7D5B', soft:'#E6F3EC',
@@ -1402,16 +1402,36 @@ var SCENE_DRAW = {
   },
   shapes: function(p){
     p = p || {};
-    var list = p.list || [{s:'circle',color:'#2E7D5B'},{s:'square',color:'#4B5FB0'},{s:'tri',color:'#C0662A'}];
     var s = '';
+    function svShapeAt(kind, x, y, r, c){
+      var out = '';
+      if(kind === 'circle'){ out += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/>'; }
+      else if(kind === 'square'){ var q = r * 0.93; out += '<rect x="' + (x - q) + '" y="' + (y - q) + '" width="' + (q * 2) + '" height="' + (q * 2) + '" rx="5" fill="' + c + '"/>'; }
+      else if(kind === 'tri'){ out += '<path d="M' + x + ' ' + (y - r) + ' L' + (x + r) + ' ' + (y + r * 0.85) + ' L' + (x - r) + ' ' + (y + r * 0.85) + 'z" fill="' + c + '"/>'; }
+      else if(kind === 'star'){ out += svStar(x, y, r, c); }
+      else if(kind === 'diamond'){ out += '<path d="M' + x + ' ' + (y - r) + ' L' + (x + r) + ' ' + y + ' L' + x + ' ' + (y + r) + ' L' + (x - r) + ' ' + y + 'z" fill="' + c + '"/>'; }
+      return out;
+    }
+    /* 칸마다 개수가 다른 규칙: groups:[[도형...],[도형...]] + glabels:['1칸','2칸'] */
+    if(p.groups && p.groups.length){
+      var gn = p.groups.length, gx = 400 / (gn + 1);
+      for(var gi=0; gi<gn; gi++){
+        var g = p.groups[gi] || [], gk = g.length || 1;
+        var gr = Math.max(4, Math.min(12, 96 / (gk * 2.4)));
+        var bx = gx * (gi + 1);
+        for(var k=0;k<g.length;k++){
+          s += svShapeAt(g[k].s || 'circle', bx, 146 - k * (gr * 2 + 3) - gr, g[k].r || gr, g[k].color || '#4B5FB0');
+        }
+        var gl = (p.glabels && p.glabels[gi]) || '';
+        if(gl){ s += '<text x="' + bx + '" y="170" font-size="' + Math.min(11.5, gx * 0.22) + '" font-weight="700" text-anchor="middle" fill="#5E6C64">' + esc(gl) + '</text>'; }
+      }
+      return s;
+    }
+    var list = p.list || [{s:'circle',color:'#2E7D5B'},{s:'square',color:'#4B5FB0'},{s:'tri',color:'#C0662A'}];
     var n = list.length || 1, gap = 400 / (n + 1), rr = Math.min(30, gap * 0.32);
     for(var i=0;i<list.length;i++){
       var x = gap * (i + 1), c = list[i].color || '#4B5FB0', lab = list[i].label || '';
-      if(list[i].s === 'circle'){ s += '<circle cx="' + x + '" cy="86" r="' + rr + '" fill="' + c + '"/>'; }
-      else if(list[i].s === 'square'){ var q = rr * 0.93; s += '<rect x="' + (x - q) + '" y="' + (86 - q) + '" width="' + (q * 2) + '" height="' + (q * 2) + '" rx="5" fill="' + c + '"/>'; }
-      else if(list[i].s === 'tri'){ s += '<path d="M' + x + ' ' + (86 - rr) + ' L' + (x + rr) + ' ' + (86 + rr * 0.85) + ' L' + (x - rr) + ' ' + (86 + rr * 0.85) + 'z" fill="' + c + '"/>'; }
-      else if(list[i].s === 'star'){ s += svStar(x, 86, rr, c); }
-      else if(list[i].s === 'diamond'){ s += '<path d="M' + x + ' ' + (86 - rr) + ' L' + (x + rr) + ' 86 L' + x + ' ' + (86 + rr) + ' L' + (x - rr) + ' 86z" fill="' + c + '"/>'; }
+      s += svShapeAt(list[i].s, x, 86, list[i].r || rr, c);
       if(lab){ s += '<text x="' + x + '" y="152" font-size="' + Math.min(13.5, gap * 0.2) + '" font-weight="700" text-anchor="middle" fill="#5E6C64">' + esc(lab) + '</text>'; }
     }
     return s;
@@ -1485,7 +1505,7 @@ var SCENE_DRAW = {
       var pt = pts[i];
       s += '<circle cx="' + pt.x + '" cy="' + (pt.y - 10) + '" r="8" fill="#C0662A"/>';
       s += '<path d="M' + pt.x + ' ' + (pt.y - 2) + ' l-5 8 h10z" fill="#C0662A"/>';
-      s += '<text x="' + pt.x + '" y="' + (pt.y + 18) + '" font-size="11.5" text-anchor="middle" fill="#5E6C64">' + esc(pt.label || '') + '</text>';
+      s += '<text x="' + pt.x + '" y="' + (pt.y + 18) + '" font-size="11.5" font-weight="700" text-anchor="middle" fill="#4A5A50" stroke="#F3FAEE" stroke-width="3" paint-order="stroke">' + esc(pt.label || '') + '</text>';
     }
     return s;
   },

@@ -389,6 +389,7 @@ window.TE_BANKS['g34-lit'] = {
   {
     id:'g34-lit-s08', axis:'lit', diff:'solid', type:'choice', kind:'표 해석',
     title:'표를 보고 알 수 있는 것', scene:'table',
+    sceneParams:{head:['종류','이번 달','지난달'],rows:[['종이','12kg','9kg'],['플라스틱','8kg','8kg'],['캔','5kg','-'],['유리','3kg','-']]},
     story:'우리 반이 한 달 동안 모은 재활용품 양을 표로 정리했다.\n종이류는 12kg, 플라스틱은 8kg, 캔은 5kg, 유리는 3kg이었다.\n지난달에는 종이류가 9kg, 플라스틱이 8kg이었다.',
     prompt:'표를 보고 알 수 있는 것으로 가장 알맞은 것은?',
     options:[
@@ -1016,6 +1017,7 @@ window.TE_BANKS['g34-lit'] = {
   {
     id:'g34-lit-s18', axis:'lit', diff:'solid', type:'choice', kind:'표 해석',
     title:'병뚜껑 표를 읽으면', scene:'table',
+    sceneParams:{head:['모둠','병뚜껑'],rows:[['1모둠','120개'],['2모둠','90개'],['3모둠','150개'],['4모둠','140개']]},
     story:'우리 반이 한 달 동안 모은 병뚜껑 수를 표로 정리했습니다.\n1모둠 120개, 2모둠 90개, 3모둠 150개, 4모둠 140개입니다.\n모둠마다 모은 날은 네 번으로 같습니다.\n반 전체는 500개를 모으는 것을 목표로 했습니다.',
     prompt:'표와 글을 함께 읽었을 때 알 수 있는 것은?',
     options:[
@@ -1160,6 +1162,7 @@ window.TE_BANKS['g34-lit'] = {
   {
     id:'g34-lit-c15', axis:'lit', diff:'challenge', type:'choice', kind:'두 자료 비교',
     title:'두 자료의 숫자가 다른 까닭', scene:'table',
+    sceneParams:{head:['자료','물어본 학생','아침 먹는 비율'],rows:[['학교 신문','3학년만','80%'],['보건 선생님','전 학년','55%']],caption:'같은 학교, 다른 조사'},
     story:'학교 신문에는 “우리 학교 학생 80%가 아침을 먹는다”고 나왔습니다.\n보건 선생님 자료에는 “아침을 먹는 학생은 55%”라고 나옵니다.\n신문은 쉬는 시간에 3학년만 물었습니다.\n보건 선생님은 전 학년에게 물었습니다.',
     prompt:'두 숫자가 다른 까닭으로 가장 알맞은 것은?',
     options:[
