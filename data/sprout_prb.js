@@ -719,7 +719,7 @@ window.TE_BANKS['g12-solve'] = {
       { t:'1단계 · 길이 비교', d:'600 < 700 < 800이에요.',
         viz:{type:'bar', cap:900, unit:'m', rows:[{label:'공원길', v:600},{label:'골목길', v:700},{label:'큰길', v:800}]} },
       { t:'2단계 · 가장 짧은 것', d:'600m인 공원길이 가장 짧아요.',
-        viz:{type:'map', pins:[{x:40,y:150,label:'집'},{x:180,y:90,label:'도서관'}]} },
+        viz:{type:'map', pins:[{x:40,y:128,label:'집'},{x:180,y:90,label:'도서관'}]} },
       { t:'3단계 · 확인', d:'가장 작은 수가 가장 짧은 길이에요.',
         viz:{type:'check', rows:[{t:'공원길 600m', ok:true}]} }
     ]
@@ -958,7 +958,7 @@ window.TE_BANKS['g12-solve'] = {
     hint:'한쪽 길의 합을 먼저 구하고, 두 번 걷는 것을 잊지 마.',
     explain:[
       { t:'1단계 · 한쪽 길', d:'400 + 300 = 700m예요.',
-        viz:{type:'map', pins:[{x:40,y:150,label:'집'},{x:110,y:100,label:'공원'},{x:190,y:130,label:'도서관'}]} },
+        viz:{type:'map', pins:[{x:40,y:128,label:'집'},{x:110,y:100,label:'공원'},{x:190,y:128,label:'도서관'}]} },
       { t:'2단계 · 왕복', d:'700 × 2 = 1,400m예요.',
         viz:{type:'flow', nodes:['700m','갔다가','700m','합 1,400m']} },
       { t:'3단계 · 확인', d:'한쪽만 세면 700m에서 그쳐요.',
@@ -1091,7 +1091,7 @@ window.TE_BANKS['g12-solve'] = {
       { t:'2단계 · 약국 먼저', d:'500 + 250 + 450 = 1,200m예요.',
         viz:{type:'table', head:['길','거리'], rows:[['우체국 먼저','850m'],['약국 먼저','1,200m']]} },
       { t:'3단계 · 확인', d:'850m가 1,200m보다 짧아요. 우체국을 먼저 들러요.',
-        viz:{type:'map', pins:[{x:40,y:150,label:'은행'},{x:100,y:110,label:'우체국'},{x:160,y:130,label:'약국'},{x:210,y:90,label:'집'}]} }
+        viz:{type:'map', pins:[{x:40,y:128,label:'은행'},{x:100,y:110,label:'우체국'},{x:160,y:128,label:'약국'},{x:210,y:90,label:'집'}]} }
     ]
   },
   {

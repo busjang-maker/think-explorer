@@ -763,7 +763,7 @@ window.TE_BANKS['g34-solve'] = {
       { t:'1단계 · 큰길', d:'500 + 300 = 800m예요.',
         viz:{type:'check', rows:[{t:'큰길 800m', ok:true}]} },
       { t:'2단계 · 골목길', d:'400 + 250 = 650m예요.',
-        viz:{type:'map', pins:[{x:30,y:150,label:'집'},{x:110,y:110,label:'시장'},{x:190,y:130,label:'도서관'}]} },
+        viz:{type:'map', pins:[{x:30,y:128,label:'집'},{x:110,y:110,label:'시장'},{x:190,y:128,label:'도서관'}]} },
       { t:'3단계 · 확인', d:'650m가 800m보다 150m 짧아요.',
         viz:{type:'bar', cap:900, unit:'m', rows:[{label:'골목길', v:650},{label:'큰길', v:800}]} }
     ]
