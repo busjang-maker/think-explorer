@@ -974,7 +974,7 @@ textarea.pCode{font-family:ui-monospace,"Menlo","Consolas",monospace;font-size:.
 var ENTRY_CODE = '5883';           /* 판매용 입장 코드 — 여기 한 곳만 바꾸면 됨 */
 var STORE_KEY  = 'think_explorer_v4';
 var STORE_KEY_OLD = 'eduapp_v3';   /* v3 기록이 있으면 학습 통계만 한 번 이어받음 */
-var APP_VERSION = 'v4.1.1';
+var APP_VERSION = 'v4.2.0';
 
 var AXES = {
   lit:   { id:'lit',   name:'문해력',     icon:'📖', color:'#2E7D5B', soft:'#E6F3EC',
@@ -4678,7 +4678,7 @@ function answerSummary(it){
     return '꼭 챙길 것: ' + names.join(', ') + ' · 가방 ' + it.cap + 'kg 이하로 싸요.';
   }
   if(it.type === 'park'){
-    return '기구 ' + it.minRides + '개 이상 + 점심 ' + it.lunch + '분 포함해 ' + it.limit + '분 안에. 7개를 다 타면 넘치니 50분 이상짜리 하나를 빼요.';
+    return '기구 ' + it.minRides + '개 이상 + 점심 ' + it.lunch + '분 포함해 ' + it.limit + '분 안에. 기구마다 타는 시간이 다르니, 점심 시간을 뺀 나머지 시간에 들어오는지 세어 보세요.';
   }
   if(it.type === 'booth'){
     var parts = [];
